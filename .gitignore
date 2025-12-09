@@ -1,0 +1,59 @@
+# ========================
+# Rider / JetBrains Specific
+# ========================
+# Project-specific settings that shouldn't be shared
+.idea/
+*.sln.iml
+*.swp
+
+# You can un-comment specific .idea files if you want to share run configurations,
+# but ignoring the whole folder is the safest default for most teams.
+# !.idea/runConfigurations/
+
+
+# ========================
+# Build Results (WPF & .NET)
+# ========================
+[Bb]in/
+[Oo]bj/
+.vs/
+/TestResults/
+
+# ========================
+# Visual Studio / MSBuild
+# ========================
+*.user
+*.suo
+*.userprefs
+*.launchsettings.json
+
+# Debugging and symbols
+*.pdb
+*.cache
+*_i.c
+*_p.c
+*.ilk
+*.meta
+*.obj
+*.pch
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.rsp
+*.scc
+*.vspscc
+*_wpftmp.csproj
+
+# ========================
+# OS Generated Files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Publishing & Packages
+# ========================
+*.nupkg
+# If you are not using package restore, you might want to un-comment this:
+# packages/
