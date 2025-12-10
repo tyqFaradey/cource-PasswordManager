@@ -7,7 +7,7 @@ namespace Database;
 public class MyDbContext : DbContext
 {
     public MyDbContext() { }
-    public MyDbContext(DbContextOptions<MyDbContext> options) :  base (options) { }
+    public MyDbContext(DbContextOptions<MyDbContext> options) : base (options) { }
     
     public DbSet<Entry> Entries { get; set; }
     public DbSet<Category> Categories { get; set; }

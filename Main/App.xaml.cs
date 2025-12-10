@@ -23,6 +23,7 @@ public partial class App
             .ConfigureServices((context, services) =>
             {
                 services.AddApplicationServices(context);
+                services.AddInfrastructure(context.Configuration);
             })
             .Build();
     }

@@ -1,7 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
+using Microsoft.EntityFrameworkCore;
+
 
 using Interfaces;
+using Database;
 using Services;
 using ViewModels;
 using Views;
@@ -10,16 +14,27 @@ namespace Main;
 
 public static class ServiceRegistration
 {
-    public static IServiceCollection AddApplicationServices(this IServiceCollection services, HostBuilderContext context)
+    extension(IServiceCollection services)
     {
-        services.AddSingleton<INavigationService, NavigationService>();
+        public IServiceCollection AddApplicationServices(HostBuilderContext context)
+        {
+            services.AddSingleton<INavigationService, NavigationService>();
         
-        services.AddSingleton<MainWindow>(); 
-        services.AddSingleton<MainWindowModel>();
+            services.AddSingleton<MainWindow>(); 
+            services.AddSingleton<MainWindowModel>();
         
-        services.AddTransient<HomeViewModel>();
-        services.AddTransient<ListViewModel>();
+            services.AddTransient<HomeViewModel>();
+            services.AddTransient<ListViewModel>();
         
-        return services;
+            return services;
+        }
+
+        public IServiceCollection AddInfrastructure(IConfiguration configuration)
+        {
+            services.AddDbContext<MyDbContext>(options =>
+                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+
+            return services;
+        }
     }
 }
