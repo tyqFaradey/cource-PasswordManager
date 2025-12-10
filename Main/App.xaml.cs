@@ -27,4 +27,23 @@ public partial class App
             })
             .Build();
     }
+    
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        AppHost!.StartAsync().GetAwaiter().GetResult();
+        
+        var mainView = AppHost.Services.GetRequiredService<MainWindow>();
+        var mainViewModel = AppHost.Services.GetRequiredService<MainWindowModel>();
+        mainView.DataContext = mainViewModel;
+        mainView.Show();
+
+        base.OnStartup(e);
+    }
+    
+    protected override void OnExit(ExitEventArgs e)
+    {
+        AppHost!.StopAsync().GetAwaiter().GetResult();
+        AppHost.Dispose();
+        base.OnExit(e);
+    }
 }
