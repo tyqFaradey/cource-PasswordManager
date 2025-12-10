@@ -57,3 +57,5 @@ Thumbs.db
 *.nupkg
 # If you are not using package restore, you might want to un-comment this:
 # packages/
+
+Settings.json
