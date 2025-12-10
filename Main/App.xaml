@@ -9,7 +9,11 @@
          
         
         <DataTemplate DataType="{x:Type viewModels:HomeViewModel}">
-            <views:HomeView />
+            <views:HomeView/>
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type viewModels:ItemViewModel}">
+            <views:ItemView/>
         </DataTemplate>
         
     </Application.Resources>
