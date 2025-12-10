@@ -4,7 +4,7 @@ using Models;
 
 namespace Services;
 
-public abstract class DataBaseInitializeService(MyDbContext dbContext)
+public class DataBaseInitializeService(MyDbContext dbContext)
 {
     public void Initialize()
     {
