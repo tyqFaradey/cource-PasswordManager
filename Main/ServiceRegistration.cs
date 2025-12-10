@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 using Interfaces;
 using Database;
+using Database.Repositories;
 using Services;
 using ViewModels;
 using Views;
@@ -20,6 +21,8 @@ public static class ServiceRegistration
         {
             services.AddSingleton<INavigationService, NavigationService>();
             services.AddSingleton<DataBaseInitializeService>();
+            
+            services.AddTransient<IEntryRepository, EntryRepository>();
             
             services.AddSingleton<MainWindow>(); 
             services.AddSingleton<MainWindowModel>();
