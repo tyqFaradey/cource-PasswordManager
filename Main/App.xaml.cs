@@ -1,10 +1,11 @@
 ﻿
 using System.IO;
-using Interfaces;
+using System.Windows;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Services;
+using ViewModels;
+using Views;
 
 namespace Main;
 
@@ -18,6 +19,7 @@ public partial class App
             .ConfigureAppConfiguration((config) =>
             {
                 config.SetBasePath(Directory.GetCurrentDirectory());
+                config.AddJsonFile("Settings.json", optional: false, reloadOnChange: true);
             })
             .ConfigureServices((context, services) =>
             {
