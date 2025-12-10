@@ -32,6 +32,11 @@ public partial class App
     {
         AppHost!.StartAsync().GetAwaiter().GetResult();
         
+        
+        AppHost.InitializeDatabase();
+        AppHost.SeedDatabase();
+        
+
         var mainView = AppHost.Services.GetRequiredService<MainWindow>();
         var mainViewModel = AppHost.Services.GetRequiredService<MainWindowModel>();
         mainView.DataContext = mainViewModel;

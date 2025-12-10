@@ -19,7 +19,8 @@ public static class ServiceRegistration
         public IServiceCollection AddApplicationServices(HostBuilderContext context)
         {
             services.AddSingleton<INavigationService, NavigationService>();
-        
+            services.AddSingleton<DataBaseInitializeService>();
+            
             services.AddSingleton<MainWindow>(); 
             services.AddSingleton<MainWindowModel>();
         
