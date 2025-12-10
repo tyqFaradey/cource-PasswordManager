@@ -12,6 +12,8 @@
     </d:UserControl.DataContext>
     
     <Grid>
-        <TextBlock Text="123"/>
+        <ContentControl>
+            <views:ListView DataContext="{Binding InternalListViewModel}" />
+        </ContentControl>
     </Grid>
 </UserControl>

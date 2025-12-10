@@ -12,6 +12,6 @@
     </d:UserControl.DataContext>
     
     <Grid>
-        
+        <TextBlock Text="1234"/>
     </Grid>
 </UserControl>
