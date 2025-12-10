@@ -17,6 +17,8 @@ public static class ServiceRegistration
         services.AddSingleton<MainWindow>(); 
         services.AddSingleton<MainWindowModel>();
         
+        services.AddTransient<HomeViewModel>();
+        
         return services;
     }
 }
