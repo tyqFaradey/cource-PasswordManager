@@ -12,6 +12,8 @@
     </d:UserControl.DataContext>
     
     <Grid>
-        <TextBlock Text="1234"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding EntriesList}"/>
+        </ScrollViewer>
     </Grid>
 </UserControl>
