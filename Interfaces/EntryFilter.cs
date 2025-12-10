@@ -1,6 +1,6 @@
 namespace Interfaces;
 
-public abstract record EntryFilter
+public record EntryFilter
 { 
     public string? Email { get; init; }
     public int? CategoryId { get; set; }
