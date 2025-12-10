@@ -7,10 +7,6 @@ public interface INavigationService : INotifyPropertyChanged
 {
     ObservableObject CurrentView { get; }
     void NavigateTo<T>() where T : ObservableObject;
-    void NavigateTo<T>(object parameter) where T : ObservableObject, IInitializable;
+    void NavigateTo<T>(object parameter) where T : ObservableObject, IPreNavigateInitializable;
 }
 
-public interface IInitializable
-{
-    void Init(object parameter);
-}

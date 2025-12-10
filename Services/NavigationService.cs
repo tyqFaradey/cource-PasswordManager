@@ -15,7 +15,7 @@ public partial class NavigationService(IServiceProvider serviceProvider) : Obser
         CurrentView = viewModel;
     }
     
-    public void NavigateTo<T>(object parameter) where T : ObservableObject, IInitializable
+    public void NavigateTo<T>(object parameter) where T : ObservableObject, IPreNavigateInitializable
     {
         var viewModel = serviceProvider.GetRequiredService<T>();
         viewModel.Init(parameter);
