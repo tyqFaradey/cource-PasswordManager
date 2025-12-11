@@ -12,6 +12,11 @@
             <views:HomeView/>
         </DataTemplate>
         
+        <DataTemplate DataType="{x:Type viewModels:AddViewModel}">
+            <views:AddView/>
+        </DataTemplate>
+        
+        
         <DataTemplate DataType="{x:Type viewModels:ItemViewModel}">
             <views:ItemView/>
         </DataTemplate>

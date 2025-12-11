@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Interfaces;
 
 namespace ViewModels;
@@ -7,4 +8,11 @@ public partial class HomeViewModel(INavigationService navigation, ListViewModel 
     : ObservableObject
 {
     public ListViewModel InnerListViewModel { get; } = listViewModel;
+    
+    
+    [RelayCommand]
+    private void ToAdding()
+    {
+        navigation.NavigateTo<AddViewModel>();
+    }
 }

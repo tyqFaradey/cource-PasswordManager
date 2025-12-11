@@ -31,7 +31,9 @@ public static class ServiceRegistration
             services.AddTransient<HomeViewModel>();
             services.AddTransient<ListViewModel>();
             services.AddTransient<FilterViewModel>();
-        
+            
+            services.AddTransient<AddViewModel>();
+            
             return services;
         }
 

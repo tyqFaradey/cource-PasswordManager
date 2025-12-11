@@ -28,7 +28,7 @@
             </Grid.ColumnDefinitions>
             
             <Button Grid.Column="1" HorizontalAlignment="Center"
-                    Command="{Binding}"
+                    Command="{Binding ToAddingCommand}"
                     Content="New"/>
             
         </Grid>
