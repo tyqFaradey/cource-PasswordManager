@@ -14,6 +14,13 @@
     </d:UserControl.DataContext>
     
     <Grid>
-        <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+        <StackPanel>
+            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+        
+            <ComboBox ItemsSource="{Binding Categories}"
+                      SelectedItem="{Binding SelectedCategory , UpdateSourceTrigger=PropertyChanged}"
+                      SelectedValuePath="Id"
+                      DisplayMemberPath="Name"/> 
+        </StackPanel>
     </Grid>
 </UserControl>
