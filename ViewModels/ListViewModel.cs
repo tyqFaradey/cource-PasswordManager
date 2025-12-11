@@ -17,6 +17,8 @@ public partial class ListViewModel : ObservableObject, IRecipient<ApplyFilterMes
         _repository = repository;
         InnerFilterViewModel = filterViewModel;
         
+        WeakReferenceMessenger.Default.RegisterAll(this); 
+        
         LoadEntries(new EntryFilter());
     }
     
