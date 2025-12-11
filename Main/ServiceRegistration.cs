@@ -23,12 +23,14 @@ public static class ServiceRegistration
             services.AddSingleton<DataBaseInitializeService>();
             
             services.AddTransient<IEntryRepository, EntryRepository>();
+            services.AddTransient<ICategoryRepository, CategoryRepository>();
             
             services.AddSingleton<MainWindow>(); 
             services.AddSingleton<MainWindowModel>();
         
             services.AddTransient<HomeViewModel>();
             services.AddTransient<ListViewModel>();
+            services.AddTransient<FilterViewModel>();
         
             return services;
         }
