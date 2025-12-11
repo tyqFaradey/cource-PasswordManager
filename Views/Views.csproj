@@ -11,4 +11,12 @@
       <ProjectReference Include="..\ViewModels\ViewModels.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Page Update="AddView.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+    </ItemGroup>
+
 </Project>
