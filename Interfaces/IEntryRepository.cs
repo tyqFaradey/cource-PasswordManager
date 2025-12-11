@@ -2,11 +2,7 @@ using Models;
 
 namespace Interfaces;
 
-public interface IEntryRepository
+public interface IEntryRepository : IRepository<Entry>
 {
-    int Add(Entry request);
-    bool Update(Entry request);
-    bool Delete(int id);
-    Entry? Get(int id);
     List<Entry> GetAll(EntryFilter filter);
 }

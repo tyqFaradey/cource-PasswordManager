@@ -2,11 +2,7 @@ using Models;
 
 namespace Interfaces;
 
-public interface ICategoryRepository
+public interface ICategoryRepository : IRepository<Category>
 {
-    int Add(Category request);
-    bool Update(Category request);
-    bool Delete(int id);
-    Category? Get(int id);
     List<Category> GetAll();
 }
