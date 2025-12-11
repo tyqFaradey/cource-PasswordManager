@@ -13,6 +13,7 @@ public partial class AddViewModel : ObservableObject
     private readonly INavigationService _navigation;
     
     [ObservableProperty] private Entry _newEntry = new Entry();
+    [ObservableProperty] private string _categoryText = string.Empty;
 
     public ObservableCollection<Category> Categories { get; } = [];
 
@@ -38,6 +39,28 @@ public partial class AddViewModel : ObservableObject
     [RelayCommand]
     private void Save()
     {
+        if (!string.IsNullOrWhiteSpace(CategoryText))
+        {
+            var existingCategory = Categories.FirstOrDefault(c => 
+                c.Name.Equals(CategoryText.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (existingCategory != null)
+            {
+                NewEntry.CategoryId = existingCategory.Id;
+            }
+            else
+            {
+                var newCategory = new Category { Name = CategoryText.Trim() };
+                var newCategoryId = _categoryRepository.Add(newCategory);
+            
+                NewEntry.CategoryId = newCategoryId;
+            }
+        }
+        else
+        {
+            NewEntry.CategoryId = 0;
+        }
+
         _entryRepository.Add(NewEntry);
         ToHome();
     }

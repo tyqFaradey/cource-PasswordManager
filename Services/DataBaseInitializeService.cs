@@ -9,16 +9,20 @@ public class DataBaseInitializeService(MyDbContext dbContext)
     public void Initialize()
     {
         dbContext.Database.Migrate();
+        
+        if (dbContext.Categories.Any()) return;
+        
+        dbContext.Categories.Add(new Category { Name = "Без категории" });
+        dbContext.SaveChanges();
     }
     
     public void SeedData()
     {
-        
         if (dbContext.Categories.Any() || dbContext.Entries.Any()) return;
         
-        var catSocial = new Category { Name = "Social Media" };
-        var catWork = new Category { Name = "Work" };
-        var catStream = new Category { Name = "Streaming" };
+        var catSocial = new Category { Name = "Соцсети" };
+        var catWork = new Category { Name = "Работа" };
+        var catStream = new Category { Name = "Стриминг" };
         
         var entries = new List<Entry>()
         {
@@ -29,7 +33,7 @@ public class DataBaseInitializeService(MyDbContext dbContext)
                 Password = "secret_pass", 
                 Email = "me@gmail.com", 
                 URL = "instagram.com", 
-                Category = catSocial,
+                CategoryId = 0,
                 AddingDate = DateOnly.FromDateTime(DateTime.Now.AddDays(-10)),
             },
             new()
