@@ -18,10 +18,10 @@
         </Grid.RowDefinitions>
         
         <ContentControl Grid.Row="0">
-            <views:FilterView DataContext="{Binding FilterVm}" />
+            <views:FilterView DataContext="{Binding InnerFilterViewModel}" />
         </ContentControl>
         
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding EntriesList}"/>
         </ScrollViewer>
     </Grid>
