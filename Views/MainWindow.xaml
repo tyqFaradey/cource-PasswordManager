@@ -8,7 +8,8 @@
         xmlns:views="clr-namespace:Views"
         xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
         
-        Title="MainWindow" Height="600" Width="350">
+        Height="600" Width="350" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
     
     <d:UserControl.DataContext>
         <viewModels:MainWindowModel/>

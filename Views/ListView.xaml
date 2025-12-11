@@ -12,6 +12,15 @@
     </d:UserControl.DataContext>
     
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <ContentControl Grid.Row="0">
+            <views:FilterView DataContext="{Binding FilterVm}" />
+        </ContentControl>
+        
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding EntriesList}"/>
         </ScrollViewer>
