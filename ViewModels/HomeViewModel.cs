@@ -6,5 +6,5 @@ namespace ViewModels;
 public partial class HomeViewModel(INavigationService navigation, ListViewModel listViewModel)
     : ObservableObject
 {
-    public ListViewModel InternalListViewModel { get; } = listViewModel;
+    public ListViewModel InnerListViewModel { get; } = listViewModel;
 }
