@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Models;
@@ -61,7 +62,7 @@ public class EntryRepository(MyDbContext context) : IEntryRepository
         
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
-            string search = filter.Search.ToLower();
+            var search = filter.Search.ToLower();
             
             query = query.Where(e => 
                 e.Name.ToLower().Contains(search) || 
