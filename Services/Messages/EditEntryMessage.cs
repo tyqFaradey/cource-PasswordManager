@@ -4,4 +4,4 @@ using Models;
 
 namespace Services.Messages;
 
-public abstract class EditEntryMessage(Entry entry) : ValueChangedMessage<Entry>(entry);
+public class EditEntryMessage(Entry entry) : ValueChangedMessage<Entry>(entry);
