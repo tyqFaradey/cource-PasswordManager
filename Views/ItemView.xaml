@@ -14,10 +14,33 @@
     </d:UserControl.DataContext>
     
     <Grid>
-        <StackPanel>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+            
+        <StackPanel Grid.Column="0">
             <TextBlock Text="{Binding Name}"/>
-            <TextBlock Text="{Binding Username}"/>
-            <TextBlock Text="{Binding Email}"/>
+            
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Username}"/>
+                    
+                <TextBlock Text="{Binding Email}"/>
+            </StackPanel>
+
+                
+        </StackPanel>
+            
+            
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                
+            <Button Command="{Binding CopyPasswordCommand}"
+                    Content="copy"/>
+                
+            <Button Command="{Binding ToViewCommand}"
+                    Content="view"/>
+                
         </StackPanel>
     </Grid>
 </UserControl>
