@@ -15,6 +15,45 @@
     </d:UserControl.DataContext>
     
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
         
+        <Grid Grid.Row="0">
+            
+        </Grid>
+        
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBox Text="{Binding CurrentEntry.Name}"/>
+                <TextBox Text="{Binding CurrentEntry.Category.Name}"/>
+                <TextBox Text="{Binding CurrentEntry.Username}"/>
+                <TextBox Text="{Binding CurrentEntry.Password}"/>
+                <TextBox Text="{Binding CurrentEntry.Email}"/>
+                <TextBox Text="{Binding CurrentEntry.URL}"/>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Button Command="{Binding ToHomeCommand}"
+                        Content="Back"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button Command="{Binding ToEditCommand}"
+                        Content="Edit"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button Command="{Binding DeleteCommand}"
+                        Content="Delete"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </UserControl>

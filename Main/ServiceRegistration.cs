@@ -33,6 +33,7 @@ public static class ServiceRegistration
             services.AddTransient<FilterViewModel>();
             
             services.AddTransient<AddViewModel>();
+            services.AddTransient<SurveyViewModel>();
             
             return services;
         }
