@@ -20,6 +20,10 @@
             <views:SurveyView/>
         </DataTemplate>
         
+        <DataTemplate DataType="{x:Type viewModels:EditViewModel}">
+            <views:AddView/>
+        </DataTemplate>
+        
         
         <DataTemplate DataType="{x:Type viewModels:ItemViewModel}">
             <views:ItemView/>
