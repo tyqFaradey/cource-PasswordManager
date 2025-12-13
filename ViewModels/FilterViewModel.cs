@@ -11,21 +11,32 @@ namespace ViewModels;
 
 public partial class FilterViewModel : ObservableObject
 {
-    private readonly ICategoryRepository _repository;
+    private readonly ICategoryRepository _categoryRepository;
+    private readonly IEntryRepository _entryRepository;
+    
     private EntryFilter _filter = new EntryFilter();
     
     [ObservableProperty] private string _searchText = string.Empty;
     [ObservableProperty] private Category? _selectedCategory;
-    [ObservableProperty] private string _selectedEmail;
+    [ObservableProperty] private string? _selectedEmail = null;
     
     public ObservableCollection<Category> Categories { get; } = [];
     public ObservableCollection<string> Emails { get; } = [];
 
-    public FilterViewModel(ICategoryRepository repository)
+    public FilterViewModel(ICategoryRepository repository, IEntryRepository entryRepository)
     {
-        _repository = repository;
+        _categoryRepository = repository;
+        _entryRepository = entryRepository;
         LoadCategories();
         LoadEmails();
+    }
+
+    [RelayCommand]
+    private void SetFilters()
+    {
+        SearchText = string.Empty;
+        SelectedCategory = null;
+        SelectedEmail = null;
     }
     
     partial void OnSearchTextChanged(string value)
@@ -40,7 +51,7 @@ public partial class FilterViewModel : ObservableObject
         ApplyFilter();
     }
     
-    partial void OnSelectedEmailChanged(string value)
+    partial void OnSelectedEmailChanged(string? value)
     {
         _filter = _filter with { Email = value };
         ApplyFilter();
@@ -53,13 +64,16 @@ public partial class FilterViewModel : ObservableObject
     
     private void LoadCategories()
     {
-        var data = _repository.GetAll();
+        var data = _categoryRepository.GetAll();
         Categories.Clear();
         foreach (var c in data) Categories.Add(c);
     }
     
     private void LoadEmails()
     {
+        var data = _entryRepository.GetEmails();
+        Emails.Clear();
+        foreach (var c in data) Emails.Add(c);
         
     }
 }

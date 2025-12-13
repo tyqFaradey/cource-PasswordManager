@@ -14,13 +14,48 @@
     </d:UserControl.DataContext>
     
     <Grid>
-        <StackPanel>
-            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
         
-            <ComboBox ItemsSource="{Binding Categories}"
-                      SelectedItem="{Binding SelectedCategory , UpdateSourceTrigger=PropertyChanged}"
-                      SelectedValuePath="Id"
-                      DisplayMemberPath="Name"/> 
-        </StackPanel>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Grid Grid.Column="0">
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+        
+            <Grid Grid.Column="1">
+                <Button Command="{Binding SetFiltersCommand}"
+                        Content="Set"/>
+            </Grid>
+            
+        </Grid>
+        
+        
+        
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Grid Grid.Column="0">
+                <ComboBox ItemsSource="{Binding Categories}"
+                          SelectedItem="{Binding SelectedCategory , UpdateSourceTrigger=PropertyChanged}"
+                          SelectedValuePath="Id"
+                          DisplayMemberPath="Name"/>
+            </Grid>
+            
+            <Grid Grid.Column="1">
+                <ComboBox ItemsSource="{Binding Emails}"
+                          SelectedItem="{Binding SelectedEmail , UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+            
+        </Grid>
     </Grid>
 </UserControl>

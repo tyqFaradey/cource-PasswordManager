@@ -72,4 +72,12 @@ public class EntryRepository(MyDbContext context) : IEntryRepository
         
         return query.ToList();
     }
+    
+    public List<string> GetEmails()
+    {
+        return context.Entries
+            .Select(e => e.Email)
+            .Distinct()
+            .ToList();
+    }
 }
