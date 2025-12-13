@@ -19,6 +19,7 @@ public partial class FilterViewModel : ObservableObject
     [ObservableProperty] private string _searchText = string.Empty;
     [ObservableProperty] private Category? _selectedCategory;
     [ObservableProperty] private string? _selectedEmail = null;
+    [ObservableProperty] private DateOnly? _selectedDate = null;
     
     public ObservableCollection<Category> Categories { get; } = [];
     public ObservableCollection<string> Emails { get; } = [];
@@ -37,6 +38,7 @@ public partial class FilterViewModel : ObservableObject
         SearchText = string.Empty;
         SelectedCategory = null;
         SelectedEmail = null;
+        SelectedDate = null;
     }
     
     partial void OnSearchTextChanged(string value)
@@ -57,6 +59,12 @@ public partial class FilterViewModel : ObservableObject
         ApplyFilter();
     }
     
+    partial void OnSelectedDateChanged(DateOnly? value)
+    {
+        _filter = _filter with { AddingDate = value };
+        ApplyFilter();
+    }
+    
     private void ApplyFilter()
     {
         WeakReferenceMessenger.Default.Send(new ApplyFilterMessage(_filter));
@@ -74,6 +82,5 @@ public partial class FilterViewModel : ObservableObject
         var data = _entryRepository.GetEmails();
         Emails.Clear();
         foreach (var c in data) Emails.Add(c);
-        
     }
 }

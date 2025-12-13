@@ -7,8 +7,12 @@
              d:DesignWidth="350" d:DesignHeight="100"
              
              xmlns:views="clr-namespace:Views"
-             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels">
-    
+             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
+             xmlns:converters="clr-namespace:Views.Converters">
+
+    <UserControl.Resources>
+        <converters:DateOnlyConverter x:Key="DateOnlyConverter" />
+    </UserControl.Resources>
     <d:UserControl.DataContext>
         <viewModels:FilterViewModel/>
     </d:UserControl.DataContext>
@@ -36,12 +40,11 @@
             
         </Grid>
         
-        
-        
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             
             <Grid Grid.Column="0">
@@ -54,6 +57,16 @@
             <Grid Grid.Column="1">
                 <ComboBox ItemsSource="{Binding Emails}"
                           SelectedItem="{Binding SelectedEmail , UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+            
+            <Grid Grid.Column="2">
+                <DatePicker SelectedDate="{Binding SelectedDate, Converter={StaticResource DateOnlyConverter}}">
+                    <DatePicker.Resources>
+                        <Style TargetType="DatePickerTextBox">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </Style>
+                    </DatePicker.Resources>
+                </DatePicker>
             </Grid>
             
         </Grid>
