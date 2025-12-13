@@ -12,6 +12,10 @@ public partial class ListViewModel : ObservableObject, IRecipient<ApplyFilterMes
     private readonly IEntryRepository _repository;
     public FilterViewModel InnerFilterViewModel { get; }
     public ObservableCollection<ItemViewModel> EntriesList { get; } = [];
+    
+    
+    [ObservableProperty] private string _stubVisibility = "Collapsed";
+    
     public ListViewModel(IEntryRepository repository, FilterViewModel filterViewModel)
     {
         _repository = repository;
@@ -27,6 +31,8 @@ public partial class ListViewModel : ObservableObject, IRecipient<ApplyFilterMes
         var data = _repository.GetAll(filter);
         EntriesList.Clear();
         foreach (var item in data) EntriesList.Add(new ItemViewModel(item));
+        
+        StubVisibility = (EntriesList.Count < 1) ? "Visible" : "Collapsed";
     }
     
     public void Receive(ApplyFilterMessage message)

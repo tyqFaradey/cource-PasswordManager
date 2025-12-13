@@ -11,6 +11,10 @@
         <viewModels:ListViewModel/>
     </d:UserControl.DataContext>
     
+    <UserControl.Resources>
+
+    </UserControl.Resources>
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -21,8 +25,15 @@
             <views:FilterView DataContext="{Binding InnerFilterViewModel}" />
         </ContentControl>
         
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <ItemsControl ItemsSource="{Binding EntriesList}"/>
-        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Vertical">
+            <TextBlock Text="Кажется тут ничего нет..." Visibility="{Binding StubVisibility}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            
+            <ScrollViewer  VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding EntriesList}"/>
+            </ScrollViewer>
+        </StackPanel>
+        
+        
     </Grid>
 </UserControl>
