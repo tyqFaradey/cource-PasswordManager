@@ -21,12 +21,16 @@ public static class ServiceRegistration
         {
             services.AddSingleton<INavigationService, NavigationService>();
             services.AddSingleton<DataBaseInitializeService>();
+            services.AddSingleton<SecurityService>();
+            services.AddSingleton<SessionContext>();
             
             services.AddTransient<IEntryRepository, EntryRepository>();
             services.AddTransient<ICategoryRepository, CategoryRepository>();
             
             services.AddSingleton<MainWindow>(); 
             services.AddSingleton<MainWindowModel>();
+            
+            services.AddTransient<RegisterViewModel>();
         
             services.AddTransient<HomeViewModel>();
             services.AddTransient<ListViewModel>();

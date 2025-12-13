@@ -26,7 +26,7 @@ public partial class MainWindowModel : ObservableObject, IRecipient<SurveyEntryM
             }
         };
         
-        _navigation.NavigateTo<HomeViewModel>();
+        _navigation.NavigateTo<RegisterViewModel>();
         
         WeakReferenceMessenger.Default.Register(this);
     }
