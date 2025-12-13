@@ -38,7 +38,7 @@
             <Button Command="{Binding CopyPasswordCommand}"
                     Content="copy"/>
                 
-            <Button Command="{Binding ToViewCommand}"
+            <Button Command="{Binding ToSurveyCommand}"
                     Content="view"/>
                 
         </StackPanel>

@@ -1,10 +1,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-
+using CommunityToolkit.Mvvm.Messaging;
 using Interfaces;
+using Services.Messages;
 
 namespace ViewModels;
 
-public partial class MainWindowModel : ObservableObject
+public partial class MainWindowModel : ObservableObject, IRecipient<EditEntryMessage>
 {
     private readonly INavigationService _navigation;
     public ObservableObject CurrentView => _navigation.CurrentView;
@@ -22,5 +23,12 @@ public partial class MainWindowModel : ObservableObject
         };
         
         _navigation.NavigateTo<HomeViewModel>();
+        
+        WeakReferenceMessenger.Default.Register(this);
+    }
+    
+    public void Receive(EditEntryMessage message)
+    {
+        _navigation.NavigateTo<SurveyViewModel>(message.Value);
     }
 }
