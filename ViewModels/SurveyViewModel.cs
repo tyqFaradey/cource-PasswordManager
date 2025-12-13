@@ -5,8 +5,10 @@ using Models;
 
 namespace ViewModels;
 
-public partial class SurveyViewModel(INavigationService navigation, IEntryRepository entryRepository) : ObservableObject, IPreNavigateInitializable
+public partial class SurveyViewModel(INavigationService navigation, IEntryRepository entryRepository) : ObservableObject, IPreNavigateInitializable, IPageViewModel
 {
+    public string Title => "Обзор";
+    
     [ObservableProperty] private Entry _currentEntry; 
     
     public void Init(object parameter)

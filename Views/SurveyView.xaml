@@ -8,7 +8,8 @@
              d:DesignWidth="350" d:DesignHeight="600"
              
              xmlns:views="clr-namespace:Views"
-             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels">
+             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
+             Margin="0 20 0 0">
     
     <d:UserControl.DataContext>
         <viewModels:SurveyViewModel/>

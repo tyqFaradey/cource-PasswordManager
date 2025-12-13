@@ -7,8 +7,10 @@ using Models;
 
 namespace ViewModels;
 
-public partial class EditViewModel : ObservableObject, IPreNavigateInitializable
+public partial class EditViewModel : ObservableObject, IPreNavigateInitializable, IPageViewModel
 {
+    public string Title => "Редактирование";
+    
     private readonly IEntryRepository _entryRepository;
     private readonly ICategoryRepository _categoryRepository;
     private readonly INavigationService _navigation;

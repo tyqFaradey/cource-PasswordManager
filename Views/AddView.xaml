@@ -8,7 +8,9 @@
              d:DesignWidth="350" d:DesignHeight="600"
              
              xmlns:views="clr-namespace:Views"
-             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels">
+             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
+             
+             Margin="0 20 0 0">
     
     <d:UserControl.DataContext>
         <viewModels:AddViewModel/>
@@ -48,7 +50,16 @@
                 </ComboBox>
 
                 <TextBox Text="{Binding NewEntry.Username}"/>
-                <TextBox Text="{Binding NewEntry.Password}"/>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Text="{Binding NewEntry.Password}"/>
+                    <Button Grid.Column="1" Content="Generate"/>
+                </Grid>
+                
                 <TextBox Text="{Binding NewEntry.Email}"/>
                 <TextBox Text="{Binding NewEntry.URL}"/>
             </StackPanel>

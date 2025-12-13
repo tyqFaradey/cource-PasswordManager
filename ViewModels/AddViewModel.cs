@@ -6,8 +6,10 @@ using Models;
 
 namespace ViewModels;
 
-public partial class AddViewModel : ObservableObject
+public partial class AddViewModel : ObservableObject, IPageViewModel
 {
+    public string Title => "Новая запись";
+    
     private readonly IEntryRepository _entryRepository;
     private readonly ICategoryRepository _categoryRepository;
     private readonly INavigationService _navigation;

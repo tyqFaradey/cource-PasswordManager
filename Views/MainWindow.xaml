@@ -8,6 +8,8 @@
         xmlns:views="clr-namespace:Views"
         xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
         
+        WindowStyle="None"
+        
         Height="600" Width="350" ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
     
@@ -16,6 +18,20 @@
     </d:UserControl.DataContext>
     
     <Grid>
-        <ContentControl Content="{Binding CurrentView}"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+                    
+            <TextBlock Grid.Column="0" Text="{Binding CurrentView.Title}"/>
+        </Grid>
+        
+        
+        <ContentControl  Content="{Binding CurrentView}"/>
     </Grid>
 </Window>

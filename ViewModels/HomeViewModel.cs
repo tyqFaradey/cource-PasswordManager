@@ -5,8 +5,9 @@ using Interfaces;
 namespace ViewModels;
 
 public partial class HomeViewModel(INavigationService navigation, ListViewModel listViewModel)
-    : ObservableObject
+    : ObservableObject, IPageViewModel
 {
+    public string Title => "Дом";
     public ListViewModel InnerListViewModel { get; } = listViewModel;
     
     
