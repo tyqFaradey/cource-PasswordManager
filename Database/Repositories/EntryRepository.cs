@@ -60,6 +60,7 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
         
         var query = context.Entries
             .Include(e => e.Category)
+            .AsNoTracking()
             .AsQueryable();
         
         if (filter.CategoryId.HasValue)
@@ -73,50 +74,76 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
             query = query.Where(e => e.AddingDate == date);
         }
         
-        var encryptedList = query.ToList();
-        var finalResult = new List<Entry>();
+        List<Entry> result = query.AsEnumerable()
+            .Select(entry => TryDecryptEntry(entry, key))
+            .Where(entry => entry != null)
+            .Where(entry => string.IsNullOrEmpty(filter.Email) 
+                            || string.Equals(entry.Email, filter.Email, StringComparison.OrdinalIgnoreCase))
+            .Where(entry => IsSearchMatch(entry, filter.Search))
+            .ToList();
         
-        var search = string.IsNullOrWhiteSpace(filter.Search) ? string.Empty : filter.Search.Trim().ToLower();
-        
-        foreach (var item in encryptedList)
-        {
-            try 
-            {
-                item.Username = security.Decrypt(item.Username, key);
-                item.Email = security.Decrypt(item.Email, key);
-            }
-            catch
-            {
-                continue; 
-            }
-            
-            if (string.IsNullOrEmpty(search))
-            {
-                finalResult.Add(item);
-                continue;
-            }
-            
-            var rawUrl = item.URL?.ToLower() ?? "";
-            var cleanUrl = rawUrl
-                .Replace("https://", "")
-                .Replace("http://", "")
-                .Replace("www.", ""); 
-
-            var isMatch = false || (item.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase) || 
-                                    cleanUrl.Contains(search, StringComparison.CurrentCultureIgnoreCase) ||
-                                    item.Username.Contains(search, StringComparison.CurrentCultureIgnoreCase) ||
-                                    item.Email.Contains(search, StringComparison.CurrentCultureIgnoreCase));
-            
-            if (isMatch) finalResult.Add(item);
-        }
-        return finalResult;
+        return result;  
     }
     
     public List<string> GetEmails()
     {
-        return context.Entries
+        var key = session.CurrentKey;
+        
+        var encryptedEmails = context.Entries
+            .AsNoTracking()
             .Select(e => e.Email)
-            .Distinct()
             .ToList();
+        
+        var plainEmails = encryptedEmails
+            .Select(encEmail => 
+            {
+                try
+                {
+                    return security.Decrypt(encEmail, key);
+                }
+                catch
+                {
+                    return null;
+                }
+            })
+            .Where(email => !string.IsNullOrWhiteSpace(email))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        return plainEmails;
     }
+    
+    private Entry? TryDecryptEntry(Entry entry, byte[] key)
+    {
+        try
+        {
+            entry.Username = security.Decrypt(entry.Username, key);
+            entry.Password = security.Decrypt(entry.Password, key);
+            entry.Email = security.Decrypt(entry.Email, key);
+            return entry;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+    
+    private bool IsSearchMatch(Entry entry, string? searchText)
+    {
+        if (string.IsNullOrWhiteSpace(searchText)) return true;
+
+        var search = searchText.Trim().ToLower();
+    
+        // Очистка URL от мусора
+        string cleanUrl = entry.URL?.ToLower()
+            .Replace("https://", "")
+            .Replace("http://", "")
+            .Replace("www.", "") ?? "";
+
+        return (entry.Name.ToLower().Contains(search)) || cleanUrl.Contains(search) ||
+               (entry.Username.ToLower().Contains(search)) ||
+               (entry.Email.ToLower().Contains(search));
+    }
+    
+    
 }
