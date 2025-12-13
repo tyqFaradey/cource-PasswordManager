@@ -2,7 +2,7 @@ using Database;
 using Microsoft.EntityFrameworkCore;
 using Models;
 
-namespace Services;
+namespace Database;
 
 public class DataBaseInitializeService(MyDbContext dbContext)
 {

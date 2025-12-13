@@ -1,5 +1,4 @@
 using System.Windows.Controls;
-using System.Windows;
 using Microsoft.EntityFrameworkCore;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -8,8 +7,8 @@ using Database;
 using Helpers;
 using Interfaces;
 using Services;
-using ViewModels;
-using Helpers;
+
+namespace ViewModels;
 
 public partial class LoginViewModel : ObservableObject
 {

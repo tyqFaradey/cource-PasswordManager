@@ -11,24 +11,13 @@ using Models;
 
 namespace ViewModels;
 
-public partial class RegisterViewModel : ObservableObject
+public partial class RegisterViewModel(
+    SecurityService securityService,
+    MyDbContext dbContext,
+    INavigationService navigation,
+    SessionContext session)
+    : ObservableObject
 {
-    
-    private readonly SecurityService _securityService;
-    private readonly MyDbContext _dbContext;
-    private readonly INavigationService _navigation;
-    private readonly SessionContext _session;
-
-    public RegisterViewModel(SecurityService securityService, MyDbContext dbContext, INavigationService navigation, SessionContext session)
-    {
-        _securityService = securityService;
-        _dbContext = dbContext;
-        _navigation = navigation;
-        _session = session;
-        
-        if (_dbContext.AppUser.Any()) _navigation.NavigateTo<LoginViewModel>();
-    }
-    
     [RelayCommand]
     private void Register(object parameter)
     {
@@ -58,7 +47,7 @@ public partial class RegisterViewModel : ObservableObject
         pBoxMain.Clear();
         pBoxConfirm.Clear();
 
-        _navigation.NavigateTo<HomeViewModel>();
+        navigation.NavigateTo<HomeViewModel>();
     }
     
     private void CreateAccountSafe(System.Security.SecureString securePassword)
@@ -67,8 +56,8 @@ public partial class RegisterViewModel : ObservableObject
 
         try
         {
-            var salt = _securityService.GenerateSalt();
-            var hash = _securityService.HashPassword(tempPassword, salt);
+            var salt = securityService.GenerateSalt();
+            var hash = securityService.HashPassword(tempPassword, salt);
             
             var user = new AppUser
             {
@@ -76,10 +65,10 @@ public partial class RegisterViewModel : ObservableObject
                 PasswordHash = hash
             };
             
-            _dbContext.AppUser.Add(user);
-            _dbContext.SaveChanges();
+            dbContext.AppUser.Add(user);
+            dbContext.SaveChanges();
 
-            _session.CurrentKey = _securityService.GenerateKey(tempPassword, salt);
+            session.CurrentKey = securityService.GenerateKey(tempPassword, salt);
         }
         finally
         {

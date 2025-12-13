@@ -2,13 +2,15 @@ using System.Collections.ObjectModel;
 using Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Models;
+using Services;
 
 namespace Database.Repositories;
 
-public class EntryRepository(MyDbContext context) : IEntryRepository
+public class EntryRepository(MyDbContext context, SessionContext session, SecurityService security) : IEntryRepository
 {
     public int Add(Entry entity)
     {
+        var key = session.CurrentKey;
         context.Entries.Add(entity);
         context.SaveChanges();
         return entity.Id;
