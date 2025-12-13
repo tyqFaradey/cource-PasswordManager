@@ -8,6 +8,10 @@
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
              xmlns:converters="clr-namespace:Views.Converters">
     
+    <d:UserControl.DataContext>
+        <viewModels:RegisterViewModel/>
+    </d:UserControl.DataContext>
+    
     <UserControl.Resources>
         <converters:MultiParameterConverter x:Key="MultiParameterConverter"/>
     </UserControl.Resources>

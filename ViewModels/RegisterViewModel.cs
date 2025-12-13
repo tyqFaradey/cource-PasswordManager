@@ -25,6 +25,8 @@ public partial class RegisterViewModel : ObservableObject
         _dbContext = dbContext;
         _navigation = navigation;
         _session = session;
+        
+        if (_dbContext.AppUser.Any()) _navigation.NavigateTo<LoginViewModel>();
     }
     
     [RelayCommand]
