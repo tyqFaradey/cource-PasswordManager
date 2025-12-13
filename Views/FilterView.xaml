@@ -61,11 +61,7 @@
             
             <Grid Grid.Column="2">
                 <DatePicker SelectedDate="{Binding SelectedDate, Converter={StaticResource DateOnlyConverter}}">
-                    <DatePicker.Resources>
-                        <Style TargetType="DatePickerTextBox">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                        </Style>
-                    </DatePicker.Resources>
+                    
                 </DatePicker>
             </Grid>
             
