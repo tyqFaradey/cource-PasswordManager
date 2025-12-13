@@ -61,12 +61,13 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center">
-                <Button Command="{Binding ToHomeCommand}"
-                        Content="Back"/>
-            </StackPanel>
-            <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Button Command="{Binding SaveCommand}"
                         Content="Save"/>
+            </StackPanel>
+            
+            <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Command="{Binding ToHomeCommand}"
+                        Content="Back"/>
             </StackPanel>
         </Grid>
     </Grid>
