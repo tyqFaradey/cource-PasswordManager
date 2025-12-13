@@ -11,9 +11,23 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
     public int Add(Entry entity)
     {
         var key = session.CurrentKey;
-        context.Entries.Add(entity);
+        
+        var entryDb = new Entry
+        {
+            Name = entity.Name,
+            CategoryId = entity.CategoryId,
+            AddingDate = DateOnly.FromDateTime(DateTime.Now),
+            ModifyingDate = DateOnly.FromDateTime(DateTime.Now),
+
+            Username = security.Encrypt(entity.Username, key),
+            Password = security.Encrypt(entity.Password, key),
+            Email = security.Encrypt(entity.Email, key),
+            URL = entity.URL,
+        };
+        
+        context.Entries.Add(entryDb);
         context.SaveChanges();
-        return entity.Id;
+        return entryDb.Id;
     }
     
     public Entry? Get(int id)
@@ -42,14 +56,11 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
     
     public List<Entry> GetAll(EntryFilter filter)
     {
+        var key = session.CurrentKey;
+        
         var query = context.Entries
             .Include(e => e.Category)
             .AsQueryable();
-        
-        if (!string.IsNullOrEmpty(filter.Email))
-        {
-            query = query.Where(e => e.Email == filter.Email);
-        }
         
         if (filter.CategoryId.HasValue)
         {
@@ -62,17 +73,43 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
             query = query.Where(e => e.AddingDate == date);
         }
         
-        if (!string.IsNullOrWhiteSpace(filter.Search))
-        {
-            var search = filter.Search.ToLower();
-            
-            query = query.Where(e => 
-                e.Name.ToLower().Contains(search) || 
-                e.Username.ToLower().Contains(search)
-            );
-        }
+        var encryptedList = query.ToList();
+        var finalResult = new List<Entry>();
         
-        return query.ToList();
+        var search = string.IsNullOrWhiteSpace(filter.Search) ? string.Empty : filter.Search.Trim().ToLower();
+        
+        foreach (var item in encryptedList)
+        {
+            try 
+            {
+                item.Username = security.Decrypt(item.Username, key);
+                item.Email = security.Decrypt(item.Email, key);
+            }
+            catch
+            {
+                continue; 
+            }
+            
+            if (string.IsNullOrEmpty(search))
+            {
+                finalResult.Add(item);
+                continue;
+            }
+            
+            var rawUrl = item.URL?.ToLower() ?? "";
+            var cleanUrl = rawUrl
+                .Replace("https://", "")
+                .Replace("http://", "")
+                .Replace("www.", ""); 
+
+            var isMatch = false || (item.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase) || 
+                                    cleanUrl.Contains(search, StringComparison.CurrentCultureIgnoreCase) ||
+                                    item.Username.Contains(search, StringComparison.CurrentCultureIgnoreCase) ||
+                                    item.Email.Contains(search, StringComparison.CurrentCultureIgnoreCase));
+            
+            if (isMatch) finalResult.Add(item);
+        }
+        return finalResult;
     }
     
     public List<string> GetEmails()
