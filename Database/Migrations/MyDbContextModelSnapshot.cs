@@ -50,7 +50,7 @@ namespace Database.Migrations
                     b.Property<DateOnly>("AddingDate")
                         .HasColumnType("date");
 
-                    b.Property<int?>("CategoryId")
+                    b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<string>("Email")
@@ -113,7 +113,8 @@ namespace Database.Migrations
                     b.HasOne("Models.Category", "Category")
                         .WithMany("Entries")
                         .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
 
                     b.Navigation("Category");
                 });
