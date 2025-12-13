@@ -63,9 +63,9 @@ public partial class AddViewModel : ObservableObject
         }
 
         _entryRepository.Add(NewEntry);
-        ToHome();
+        Back();
     }
     
     [RelayCommand]
-    private void ToHome() => _navigation.NavigateTo<HomeViewModel>();
+    private void Back() => _navigation.NavigateTo<HomeViewModel>();
 }
