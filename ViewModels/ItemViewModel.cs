@@ -16,6 +16,6 @@ public partial class ItemViewModel(Entry entry) : ObservableObject
     [RelayCommand]
     private void ToSurvey()
     {
-        WeakReferenceMessenger.Default.Send(new EditEntryMessage(entry));
+        WeakReferenceMessenger.Default.Send(new SurveyEntryMessage(entry));
     }
 }

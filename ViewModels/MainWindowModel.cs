@@ -5,7 +5,7 @@ using Services.Messages;
 
 namespace ViewModels;
 
-public partial class MainWindowModel : ObservableObject, IRecipient<EditEntryMessage>
+public partial class MainWindowModel : ObservableObject, IRecipient<SurveyEntryMessage>
 {
     private readonly INavigationService _navigation;
     public ObservableObject CurrentView => _navigation.CurrentView;
@@ -27,7 +27,7 @@ public partial class MainWindowModel : ObservableObject, IRecipient<EditEntryMes
         WeakReferenceMessenger.Default.Register(this);
     }
     
-    public void Receive(EditEntryMessage message)
+    public void Receive(SurveyEntryMessage message)
     {
         _navigation.NavigateTo<SurveyViewModel>(message.Value);
     }
