@@ -34,6 +34,7 @@ public partial class AddViewModel : ObservableObject
         var data = _categoryRepository.GetAll();
         Categories.Clear();
         foreach (var c in data) Categories.Add(c);
+        CategoryText = Categories[NewEntry.CategoryId].Name;
     }
     
     [RelayCommand]
