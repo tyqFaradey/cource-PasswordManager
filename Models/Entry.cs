@@ -13,7 +13,7 @@ public class Entry
     public string URL { get; set; }
     public DateOnly ModifyingDate { get; set; } = DateOnly.FromDateTime(DateTime.Now);
     public DateOnly AddingDate { get; set; } = DateOnly.FromDateTime(DateTime.Now);
-    public int? CategoryId { get; set; } = 0;
+    public int CategoryId { get; set; } = 0;
     [ForeignKey(nameof(CategoryId))]
     public virtual Category Category { get; set; }
 }
