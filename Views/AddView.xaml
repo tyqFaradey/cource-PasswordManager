@@ -9,11 +9,16 @@
              
              xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
+             xmlns:converters="clr-namespace:Views.Converters"
              Margin="0 20 0 0">
     
     <d:UserControl.DataContext>
         <viewModels:AddViewModel/>
     </d:UserControl.DataContext>
+    
+    <UserControl.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
     
     <Grid>
         <Grid.RowDefinitions>
@@ -59,9 +64,13 @@
                     <TextBox Grid.Column="0" Text="{Binding NewEntry.Password}"/>
                     
                     <Button Grid.Column="1"
-                            Command="{Binding }"
-                            Content="Generate"/>
+                            Command="{Binding ShowGeneratorCommand}"
+                            Content="Generator"/>
                 </Grid>
+                
+                <ContentControl Visibility="{Binding IsGeneratorVisible, Converter={StaticResource BoolToVis}}">
+                    <views:GeneratorView DataContext="{Binding InnerGeneratorViewModel}"/>
+                </ContentControl>
                 
                 <TextBox Text="{Binding NewEntry.Email}"/>
                 <TextBox Text="{Binding NewEntry.URL}"/>
@@ -84,4 +93,5 @@
             </StackPanel>
         </Grid>
     </Grid>
+
 </UserControl>

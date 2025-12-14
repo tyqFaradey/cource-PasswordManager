@@ -7,7 +7,7 @@ using Models;
 
 namespace ViewModels;
 
-public partial class EditViewModel : BaseModifyModel, IPageViewModel, IPreNavigateInitializable
+public partial class EditViewModel : BaseModifyModel, IPreNavigateInitializable
 {
     public string Title => "Изменение записи";
     
@@ -16,7 +16,8 @@ public partial class EditViewModel : BaseModifyModel, IPageViewModel, IPreNaviga
     public EditViewModel(
         IEntryRepository entryRepository,
         ICategoryRepository categoryRepository,
-        INavigationService navigation) : base(entryRepository, categoryRepository, navigation) { }
+        INavigationService navigation,
+        GeneratorViewModel generatorViewModel) : base(entryRepository, categoryRepository, navigation, generatorViewModel) { }
     
     public void Init(object parameter)
     {

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Interfaces;
+using MaterialDesignThemes.Wpf;
 using Models;
 
 namespace ViewModels;
@@ -9,6 +10,9 @@ namespace ViewModels;
 public partial class BaseModifyModel : ObservableObject, IPageViewModel
 {
     public string Title => "";
+    
+    public GeneratorViewModel InnerGeneratorViewModel { get; }
+    [ObservableProperty] private bool _isGeneratorVisible = false;
 
     protected readonly IEntryRepository _entryRepository;
     protected readonly ICategoryRepository _categoryRepository;
@@ -20,11 +24,12 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel
     public ObservableCollection<Category> Categories { get; } = [];
 
     protected BaseModifyModel(IEntryRepository entryRepository, ICategoryRepository categoryRepository,
-        INavigationService navigation)
+        INavigationService navigation, GeneratorViewModel generatorViewModel)
     {
         _entryRepository = entryRepository;
         _categoryRepository = categoryRepository;
         _navigation = navigation;
+        InnerGeneratorViewModel = generatorViewModel;
     }
 
     protected void LoadCategories()
@@ -49,5 +54,11 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel
 
         var newCategory = new Category { Name = catText.Trim() };
         return _categoryRepository.Add(newCategory);
+    }
+
+    [RelayCommand]
+    private void ShowGenerator()
+    {
+        IsGeneratorVisible = !IsGeneratorVisible;
     }
 }

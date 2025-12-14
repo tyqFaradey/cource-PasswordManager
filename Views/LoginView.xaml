@@ -12,7 +12,7 @@
         <viewModels:LoginViewModel/>
     </d:UserControl.DataContext>
     
-    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="300">
+    <Grid VerticalAlignment="Center">
         <StackPanel>
             <TextBlock Text="Вход в систему"
                        HorizontalAlignment="Center"/>

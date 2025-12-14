@@ -41,6 +41,8 @@ public static class ServiceRegistration
             services.AddTransient<SurveyViewModel>();
             services.AddTransient<EditViewModel>();
             
+            services.AddTransient<GeneratorViewModel>();
+            
             return services;
         }
 

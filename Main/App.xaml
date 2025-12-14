@@ -31,6 +31,10 @@
             <views:AddView/>
         </DataTemplate>
         
+        <DataTemplate DataType="{x:Type viewModels:GeneratorViewModel}">
+            <views:GeneratorView/>
+        </DataTemplate>
+        
         
         <DataTemplate DataType="{x:Type viewModels:ItemViewModel}">
             <views:ItemView/>

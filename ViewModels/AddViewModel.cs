@@ -6,13 +6,14 @@ using Models;
 
 namespace ViewModels;
 
-public partial class AddViewModel : BaseModifyModel, IPageViewModel
+public partial class AddViewModel : BaseModifyModel
 {
     public string Title => "Новая запись";
     public AddViewModel(
         IEntryRepository entryRepository,
         ICategoryRepository categoryRepository,
-        INavigationService navigation) : base(entryRepository, categoryRepository, navigation)
+        INavigationService navigation,
+        GeneratorViewModel generatorViewModel) : base(entryRepository, categoryRepository, navigation, generatorViewModel)
     {
         LoadCategories();
     }
