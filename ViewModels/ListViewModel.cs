@@ -35,8 +35,5 @@ public partial class ListViewModel : ObservableObject, IRecipient<ApplyFilterMes
         StubVisibility = (EntriesList.Count < 1) ? "Visible" : "Collapsed";
     }
     
-    public void Receive(ApplyFilterMessage message)
-    {
-        LoadEntries(message.Value);
-    }
+    public void Receive(ApplyFilterMessage message) => LoadEntries(message.Value);
 }   

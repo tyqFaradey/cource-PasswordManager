@@ -26,9 +26,6 @@ public partial class MainWindowModel : ObservableObject, IRecipient<SurveyEntryM
         WeakReferenceMessenger.Default.Register(this);
     }
     
-    public void Receive(SurveyEntryMessage message)
-    {
-        _navigation.NavigateTo<SurveyViewModel>(message.Value);
-    }
+    public void Receive(SurveyEntryMessage message) => _navigation.NavigateTo<SurveyViewModel>(message.Value);
 }
 

@@ -65,10 +65,7 @@ public partial class FilterViewModel : ObservableObject
         ApplyFilter();
     }
     
-    private void ApplyFilter()
-    {
-        WeakReferenceMessenger.Default.Send(new ApplyFilterMessage(_filter));
-    }
+    private void ApplyFilter() => WeakReferenceMessenger.Default.Send(new ApplyFilterMessage(_filter));
     
     private void LoadCategories()
     {

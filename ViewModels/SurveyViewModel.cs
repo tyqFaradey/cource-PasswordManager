@@ -25,14 +25,8 @@ public partial class SurveyViewModel(INavigationService navigation, IEntryReposi
     }
 
     [RelayCommand]
-    private void ToEdit()
-    {
-        navigation.NavigateTo<EditViewModel>(CurrentEntry);
-    }
+    private void ToEdit() => navigation.NavigateTo<EditViewModel>(CurrentEntry); 
     
     [RelayCommand]
-    private void ToHome()
-    {
-        navigation.NavigateTo<HomeViewModel>();
-    }
+    private void ToHome() => navigation.NavigateTo<HomeViewModel>();
 }
