@@ -1,13 +1,15 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using Interfaces;
 using MaterialDesignThemes.Wpf;
 using Models;
+using Services.Messages;
 
 namespace ViewModels;
 
-public partial class BaseModifyModel : ObservableObject, IPageViewModel
+public partial class BaseModifyModel : ObservableObject, IPageViewModel, IRecipient<ApplyPasswordMessage>
 {
     public string Title => "";
     
@@ -20,8 +22,10 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel
     
     [ObservableProperty] private Entry _newEntry = new Entry();
     [ObservableProperty] private string _categoryText = string.Empty;
-
+    
     public ObservableCollection<Category> Categories { get; } = [];
+    
+    [ObservableProperty] private string _password = string.Empty;
 
     protected BaseModifyModel(IEntryRepository entryRepository, ICategoryRepository categoryRepository,
         INavigationService navigation, GeneratorViewModel generatorViewModel)
@@ -30,6 +34,7 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel
         _categoryRepository = categoryRepository;
         _navigation = navigation;
         InnerGeneratorViewModel = generatorViewModel;
+        WeakReferenceMessenger.Default.Register(this);
     }
 
     protected void LoadCategories()
@@ -57,8 +62,10 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel
     }
 
     [RelayCommand]
-    private void ShowGenerator()
+    private void ShowGenerator() =>  IsGeneratorVisible = !IsGeneratorVisible;
+    public void Receive(ApplyPasswordMessage message)
     {
-        IsGeneratorVisible = !IsGeneratorVisible;
+        Password = message.Value;
+        NewEntry.Password = Password;
     }
 }

@@ -16,4 +16,10 @@ public partial class HomeViewModel(INavigationService navigation, ListViewModel 
     {
         navigation.NavigateTo<AddViewModel>();
     }
+    
+    [RelayCommand]
+    private void ToGenerator()
+    {
+        navigation.NavigateTo<GeneratorViewModel>();
+    }
 }

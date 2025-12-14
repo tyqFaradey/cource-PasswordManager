@@ -61,7 +61,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     
-                    <TextBox Grid.Column="0" Text="{Binding NewEntry.Password}"/>
+                    <TextBox Grid.Column="0" Text="{Binding Password}"/>
                     
                     <Button Grid.Column="1"
                             Command="{Binding ShowGeneratorCommand}"
