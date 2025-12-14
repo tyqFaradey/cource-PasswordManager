@@ -19,6 +19,14 @@
             <views:HomeView/>
         </DataTemplate>
         
+        <DataTemplate DataType="{x:Type viewModels:ListViewModel}">
+            <views:ListView/>
+        </DataTemplate>
+        
+        <DataTemplate DataType="{x:Type viewModels:FilterViewModel}">
+            <views:FilterView/>
+        </DataTemplate>
+        
         <DataTemplate DataType="{x:Type viewModels:AddViewModel}">
             <views:AddView/>
         </DataTemplate>

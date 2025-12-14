@@ -21,9 +21,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         
-        <ContentControl Grid.Row="0">
-            <views:FilterView DataContext="{Binding InnerFilterViewModel}" />
-        </ContentControl>
+        <ContentControl Grid.Row="0" Content="{Binding InnerFilterViewModel}"/>
         
         <StackPanel Grid.Row="1" Orientation="Vertical">
             <TextBlock Text="Кажется тут ничего нет..." Visibility="{Binding StubVisibility}"
