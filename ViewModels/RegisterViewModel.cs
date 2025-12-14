@@ -6,7 +6,6 @@ using CommunityToolkit.Mvvm.Input;
 using Database;
 using Interfaces;
 using Services;
-using Helpers;
 using Models;
 
 namespace ViewModels;
@@ -18,62 +17,38 @@ public partial class RegisterViewModel(
     SessionContext session)
     : ObservableObject
 {
+    [ObservableProperty] private string _password;
+    [ObservableProperty] private string _confirmation;
+    
     [RelayCommand]
-    private void Register(object parameter)
+    private void Register()
     {
-        var boxes = parameter as object[];
-        if (boxes == null || boxes.Length < 2) return;
-
-        var pBoxMain = boxes[0] as PasswordBox;
-        var pBoxConfirm = boxes[1] as PasswordBox;
-
-        if (pBoxMain == null || pBoxConfirm == null) return;
-        
-        if (pBoxMain.SecurePassword.Length == 0)
+        if (Password.Length == 0)
         {
-            MessageBox.Show("Пароль не может быть пустым");
             return;
         }
         
-        if (!SecureStringHelper.AreEqual(pBoxMain.SecurePassword, pBoxConfirm.SecurePassword))
+        if (Password != Confirmation)
         {
-            MessageBox.Show("Пароли не совпадают!");
-            pBoxConfirm.Clear();
             return;
         }
         
-        CreateAccountSafe(pBoxMain.SecurePassword);
-        
-        pBoxMain.Clear();
-        pBoxConfirm.Clear();
+        CreateAccount(Password);
 
         navigation.NavigateTo<HomeViewModel>();
     }
     
-    private void CreateAccountSafe(System.Security.SecureString securePassword)
+    private void CreateAccount(string password)
     {
-        var tempPassword = SecureStringHelper.ConvertToUnsecureString(securePassword);
-
-        try
-        {
-            var salt = securityService.GenerateSalt();
-            var hash = securityService.HashPassword(tempPassword, salt);
+        var salt = securityService.GenerateSalt();
+        var hash = securityService.HashPassword(password, salt);
             
-            var user = new AppUser
-            {
-                Salt = salt,
-                PasswordHash = hash
-            };
+        var user = new AppUser { Salt = salt, PasswordHash = hash };
             
-            dbContext.AppUser.Add(user);
-            dbContext.SaveChanges();
+        dbContext.AppUser.Add(user);
+        dbContext.SaveChanges();
 
-            session.CurrentKey = securityService.GenerateKey(tempPassword, salt);
-        }
-        finally
-        {
-            tempPassword = null; 
-        }
+        session.CurrentKey = securityService.GenerateKey(password, salt);
     }
     
 }

@@ -4,7 +4,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using Database;
-using Helpers;
 using Interfaces;
 using Services;
 
@@ -16,6 +15,8 @@ public partial class LoginViewModel : ObservableObject
     private readonly SecurityService _securityService;
     private readonly SessionContext _session;
     private readonly INavigationService _navigation;
+    
+    [ObservableProperty] private string _password;
 
     public LoginViewModel(MyDbContext dbContext, SecurityService securityService, 
                           SessionContext session, INavigationService navigation)
@@ -25,44 +26,26 @@ public partial class LoginViewModel : ObservableObject
         _session = session;
         _navigation = navigation;
 
-        _session.CurrentKey = null;
+        _session.Clear();
     }
-
+    
     [RelayCommand]
-    private async Task Login(object parameter)
+    private void Login()
     {
-        if (parameter is not PasswordBox passwordBox) return;
+        if (Password.Length == 0) return;
+        var user = _dbContext.AppUser.FirstOrDefault();
+        if (user == null) return;
         
-        if (passwordBox.SecurePassword.Length == 0) return;
-        
-        var user = await _dbContext.AppUser.FirstOrDefaultAsync();
-
-        if (user == null)
+        var calculatedHash = _securityService.HashPassword(Password, user.Salt);
+        if (calculatedHash == user.PasswordHash)
         {
-            _navigation.NavigateTo<RegisterViewModel>();
-            return;
+            _session.CurrentKey = _securityService.GenerateKey(Password, user.Salt);
+            Password = string.Empty;
+            _navigation.NavigateTo<HomeViewModel>();
         }
-        
-        string? tempPassword = SecureStringHelper.ConvertToUnsecureString(passwordBox.SecurePassword);
-        
-        try
+        else
         {
-            string calculatedHash = _securityService.HashPassword(tempPassword, user.Salt);
-            if (calculatedHash == user.PasswordHash)
-            {
-                _session.CurrentKey = _securityService.GenerateKey(tempPassword, user.Salt);
-                passwordBox.Clear();
-                _navigation.NavigateTo<HomeViewModel>();
-            }
-            else
-            {
-                passwordBox.Password = string.Empty;
-                passwordBox.Focus();
-            }
-        }
-        finally
-        {
-            tempPassword = null;
+            Password = string.Empty;
         }
     }
 }

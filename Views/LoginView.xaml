@@ -7,16 +7,20 @@
              xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels">
     
+    <d:UserControl.DataContext>
+        <viewModels:LoginViewModel/>
+    </d:UserControl.DataContext>
+    
     <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="300">
         <StackPanel>
-            <TextBlock Text="Вход в систему"/>
+            <TextBlock Text="Вход в систему"
+                       HorizontalAlignment="Center"/>
             
-            <PasswordBox x:Name="MasterPasswordBox"/>
+            <TextBox Text="{Binding Password}"/>
             
             <Button Content="Войти" 
                     Command="{Binding LoginCommand}" 
-                    CommandParameter="{Binding ElementName=MasterPasswordBox}"
-                    IsDefault="True" /> 
+                    IsDefault="True"/> 
 
         </StackPanel>
     </Grid>
