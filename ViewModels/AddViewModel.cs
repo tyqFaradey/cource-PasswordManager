@@ -6,8 +6,9 @@ using Models;
 
 namespace ViewModels;
 
-public partial class AddViewModel : BaseModifyModel
+public partial class AddViewModel : BaseModifyModel, IPageViewModel
 {
+    public string Title => "Новая запись";
     public AddViewModel(
         IEntryRepository entryRepository,
         ICategoryRepository categoryRepository,

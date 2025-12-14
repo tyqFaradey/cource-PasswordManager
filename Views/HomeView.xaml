@@ -29,7 +29,7 @@
             
             <Button Grid.Column="1" HorizontalAlignment="Center"
                     Command="{Binding ToAddingCommand}"
-                    Content="New"/>
+                    Content="Новая запись"/>
             
         </Grid>
         
@@ -46,7 +46,7 @@
             
             <Button Grid.Column="1" HorizontalAlignment="Center"
                     Command="{Binding}"
-                    Content="Generator"/>
+                    Content="Генератор"/>
             
         </Grid>
     </Grid>

@@ -5,7 +5,7 @@ using Models;
 
 namespace ViewModels;
 
-public partial class SurveyViewModel(INavigationService navigation, IEntryRepository entryRepository) : ObservableObject, IPreNavigateInitializable, IPageViewModel
+public partial class SurveyViewModel(INavigationService navigation, IEntryRepository entryRepository) : ObservableObject, IPageViewModel, IPreNavigateInitializable 
 {
     public string Title => "Обзор";
     

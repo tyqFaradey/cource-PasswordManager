@@ -7,8 +7,10 @@ using Models;
 
 namespace ViewModels;
 
-public partial class EditViewModel : BaseModifyModel, IPreNavigateInitializable
+public partial class EditViewModel : BaseModifyModel, IPageViewModel, IPreNavigateInitializable
 {
+    public string Title => "Изменение записи";
+    
     private Entry _originalEntry;
 
     public EditViewModel(

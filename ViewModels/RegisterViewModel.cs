@@ -15,8 +15,10 @@ public partial class RegisterViewModel(
     MyDbContext dbContext,
     INavigationService navigation,
     SessionContext session)
-    : ObservableObject
+    : ObservableObject, IPageViewModel
 {
+    public string Title => "Регистрация";
+    
     [ObservableProperty] private string _password;
     [ObservableProperty] private string _confirmation;
     

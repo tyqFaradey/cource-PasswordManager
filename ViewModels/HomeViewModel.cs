@@ -7,7 +7,7 @@ namespace ViewModels;
 public partial class HomeViewModel(INavigationService navigation, ListViewModel listViewModel)
     : ObservableObject, IPageViewModel
 {
-    public string Title => "Дом";
+    public string Title => "Список";
     public ListViewModel InnerListViewModel { get; } = listViewModel;
     
     
