@@ -31,13 +31,9 @@ public partial class LoginViewModel : ObservableObject
     [RelayCommand]
     private async Task Login(object parameter)
     {
-        var passwordBox = parameter as PasswordBox;
-        if (passwordBox == null) return;
+        if (parameter is not PasswordBox passwordBox) return;
         
-        if (passwordBox.SecurePassword.Length == 0)
-        {
-            return;
-        }
+        if (passwordBox.SecurePassword.Length == 0) return;
         
         var user = await _dbContext.AppUser.FirstOrDefaultAsync();
 

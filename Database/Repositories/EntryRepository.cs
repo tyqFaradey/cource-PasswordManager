@@ -90,7 +90,7 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
         var key = session.CurrentKey;
         
         var encryptedEmails = context.Entries
-            .AsNoTracking()
+            
             .Select(e => e.Email)
             .ToList();
         
@@ -133,16 +133,14 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
         if (string.IsNullOrWhiteSpace(searchText)) return true;
 
         var search = searchText.Trim().ToLower();
-    
-        // Очистка URL от мусора
+        
         string cleanUrl = entry.URL?.ToLower()
             .Replace("https://", "")
             .Replace("http://", "")
             .Replace("www.", "") ?? "";
 
         return (entry.Name.ToLower().Contains(search)) || cleanUrl.Contains(search) ||
-               (entry.Username.ToLower().Contains(search)) ||
-               (entry.Email.ToLower().Contains(search));
+               (entry.Username.ToLower().Contains(search));
     }
     
     

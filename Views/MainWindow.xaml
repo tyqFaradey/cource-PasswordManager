@@ -31,7 +31,6 @@
             <TextBlock Grid.Column="0" Text="{Binding CurrentView.Title}"/>
         </Grid>
         
-        
-        <ContentControl  Content="{Binding CurrentView}"/>
+        <ContentControl Content="{Binding CurrentView}"/>
     </Grid>
 </Window>
