@@ -7,74 +7,33 @@ using Models;
 
 namespace ViewModels;
 
-public partial class EditViewModel : ObservableObject, IPreNavigateInitializable, IPageViewModel
+public partial class EditViewModel : BaseModifyModel, IPreNavigateInitializable
 {
-    public string Title => "Редактирование";
-    
-    private readonly IEntryRepository _entryRepository;
-    private readonly ICategoryRepository _categoryRepository;
-    private readonly INavigationService _navigation;
     private Entry _originalEntry;
-    
-    [ObservableProperty] private Entry _newEntry;
-    [ObservableProperty] private string _categoryText = string.Empty;
 
-    public ObservableCollection<Category> Categories { get; } = [];
-
-
-    public EditViewModel(IEntryRepository entryRepository, ICategoryRepository categoryRepository,
-        INavigationService navigation)
+    public EditViewModel(
+        IEntryRepository entryRepository,
+        ICategoryRepository categoryRepository,
+        INavigationService navigation) : base(entryRepository, categoryRepository, navigation)
     {
-        _entryRepository = entryRepository;
-        _categoryRepository = categoryRepository;
-        _navigation = navigation;
+        LoadCategories();
     }
     
     public void Init(object parameter)
     {
         if (parameter is not Entry entry) return;
-        _originalEntry =  entry;
+        _originalEntry = entry;
         NewEntry = entry;
         
         LoadCategories();
     }
     
-    
-    private void LoadCategories()
-    {
-        var data = _categoryRepository.GetAll();
-        Categories.Clear();
-        foreach (var c in data) Categories.Add(c);
-        CategoryText = Categories[NewEntry.CategoryId].Name;
-    }
-    
     [RelayCommand]
     private void Save()
     {
-        if (!string.IsNullOrWhiteSpace(CategoryText))
-        {
-            var existingCategory = Categories.FirstOrDefault(c => 
-                c.Name.Equals(CategoryText.Trim(), StringComparison.OrdinalIgnoreCase));
-
-            if (existingCategory != null)
-            {
-                NewEntry.CategoryId = existingCategory.Id;
-            }
-            else
-            {
-                var newCategory = new Category { Name = CategoryText.Trim() };
-                var newCategoryId = _categoryRepository.Add(newCategory);
-            
-                NewEntry.CategoryId = newCategoryId;
-            }
-        }
-        else
-        {
-            NewEntry.CategoryId = 0;
-        }
-
+        NewEntry.CategoryId = CheckCategory(CategoryText);
         _entryRepository.Update(NewEntry);
-        Back();
+        _navigation.NavigateTo<SurveyViewModel>(NewEntry);
     }
     
     [RelayCommand]

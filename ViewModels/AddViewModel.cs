@@ -6,64 +6,21 @@ using Models;
 
 namespace ViewModels;
 
-public partial class AddViewModel : ObservableObject, IPageViewModel
+public partial class AddViewModel : BaseModifyModel
 {
-    public string Title => "Новая запись";
-    
-    private readonly IEntryRepository _entryRepository;
-    private readonly ICategoryRepository _categoryRepository;
-    private readonly INavigationService _navigation;
-    
-    [ObservableProperty] private Entry _newEntry = new Entry();
-    [ObservableProperty] private string _categoryText = string.Empty;
-
-    public ObservableCollection<Category> Categories { get; } = [];
-
-
-    public AddViewModel(IEntryRepository entryRepository, ICategoryRepository categoryRepository,
-        INavigationService navigation)
+    public AddViewModel(
+        IEntryRepository entryRepository,
+        ICategoryRepository categoryRepository,
+        INavigationService navigation) : base(entryRepository, categoryRepository, navigation)
     {
-        _entryRepository = entryRepository;
-        _categoryRepository = categoryRepository;
-        _navigation = navigation;
-        
         LoadCategories();
     }
     
-    
-    private void LoadCategories()
-    {
-        var data = _categoryRepository.GetAll();
-        Categories.Clear();
-        foreach (var c in data) Categories.Add(c);
-        CategoryText = Categories[NewEntry.CategoryId].Name;
-    }
-    
+
     [RelayCommand]
     private void Save()
     {
-        if (!string.IsNullOrWhiteSpace(CategoryText))
-        {
-            var existingCategory = Categories.FirstOrDefault(c => 
-                c.Name.Equals(CategoryText.Trim(), StringComparison.OrdinalIgnoreCase));
-
-            if (existingCategory != null)
-            {
-                NewEntry.CategoryId = existingCategory.Id;
-            }
-            else
-            {
-                var newCategory = new Category { Name = CategoryText.Trim() };
-                var newCategoryId = _categoryRepository.Add(newCategory);
-            
-                NewEntry.CategoryId = newCategoryId;
-            }
-        }
-        else
-        {
-            NewEntry.CategoryId = 0;
-        }
-
+        NewEntry.CategoryId = CheckCategory(CategoryText);
         _entryRepository.Add(NewEntry);
         Back();
     }
