@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Models;
@@ -39,7 +38,19 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
     
     public bool Update(Entry entry)
     {
-        if (!context.Entries.Any(e => e.Id == entry.Id)) return false;
+        var key = session.CurrentKey;
+
+        var existingEntry = context.Entries.FirstOrDefault(e => e.Id == entry.Id);
+        if (existingEntry == null) return false;
+
+        existingEntry.Name = entry.Name;
+        existingEntry.CategoryId = entry.CategoryId;
+        existingEntry.ModifyingDate = DateOnly.FromDateTime(DateTime.Now);
+        
+        existingEntry.Username = security.Encrypt(entry.Username, key);
+        existingEntry.Password = security.Encrypt(entry.Password, key);
+        existingEntry.Email = security.Encrypt(entry.Email, key);
+        existingEntry.URL = entry.URL; 
         
         return context.SaveChanges() > 0;
     }

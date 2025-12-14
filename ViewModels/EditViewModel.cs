@@ -14,10 +14,7 @@ public partial class EditViewModel : BaseModifyModel, IPreNavigateInitializable
     public EditViewModel(
         IEntryRepository entryRepository,
         ICategoryRepository categoryRepository,
-        INavigationService navigation) : base(entryRepository, categoryRepository, navigation)
-    {
-        LoadCategories();
-    }
+        INavigationService navigation) : base(entryRepository, categoryRepository, navigation) { }
     
     public void Init(object parameter)
     {
