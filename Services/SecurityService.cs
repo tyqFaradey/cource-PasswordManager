@@ -41,16 +41,16 @@ public class SecurityService
             aes.GenerateIV();
 
             using (var encryptor = aes.CreateEncryptor(aes.Key, aes.IV))
-            using (var ms = new MemoryStream())
+            using (var memoryStream = new MemoryStream())
             {
-                ms.Write(aes.IV, 0, aes.IV.Length);
+                memoryStream.Write(aes.IV, 0, aes.IV.Length);
 
-                using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
-                using (var sw = new StreamWriter(cs))
+                using (var cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write))
+                using (var streamWriter = new StreamWriter(cryptoStream))
                 {
-                    sw.Write(plainText);
+                    streamWriter.Write(plainText);
                 }
-                return Convert.ToBase64String(ms.ToArray());
+                return Convert.ToBase64String(memoryStream.ToArray());
             }
         }
     }
@@ -70,11 +70,11 @@ public class SecurityService
             aes.IV = iv;
 
             using (var decryptor = aes.CreateDecryptor(aes.Key, aes.IV))
-            using (var ms = new MemoryStream(fullCipher, iv.Length, fullCipher.Length - iv.Length))
-            using (var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
-            using (var sr = new StreamReader(cs))
+            using (var memoryStream = new MemoryStream(fullCipher, iv.Length, fullCipher.Length - iv.Length))
+            using (var cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read))
+            using (var streamReader = new StreamReader(cryptoStream))
             {
-                return sr.ReadToEnd();
+                return streamReader.ReadToEnd();
             }
         }
     }
