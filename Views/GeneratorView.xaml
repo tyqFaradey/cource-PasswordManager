@@ -19,29 +19,16 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/> 
             <RowDefinition Height="Auto"/> 
-            <RowDefinition Height="Auto"/> 
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         
         <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            
-            <TextBox Grid.Column="0" Text="{Binding GeneratedPassword}"/>
-            <Button Grid.Column="1" Command="{Binding GeneratePasswordCommand}"
-             Content="Generate"/>
-        </Grid>
-        
-        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             
             <xctk:IntegerUpDown Grid.Column="0" Value="{Binding PasswordLength}" 
-                                Minimum="4" Maximum="64" />
+                                Minimum="4" Maximum="40" />
             
             <UniformGrid Grid.Column="1" Columns="2">
                 <CheckBox Content="Lowercase (a-z)" IsEnabled="False"
@@ -55,7 +42,11 @@
             </UniformGrid>
         </Grid>
         
-        <Button Grid.Row="3" Command="{Binding ApplyPasswordCommand}" 
-                Content="Apply"/>
+        
+        <StackPanel Grid.Row="1">
+            <Button Command="{Binding GeneratePasswordCommand}"
+                    Content="Generate"/>
+        </StackPanel>
+        
     </Grid>
 </UserControl>

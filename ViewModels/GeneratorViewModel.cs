@@ -7,24 +7,29 @@ using Utilities;
 
 namespace ViewModels;
 
-public partial class GeneratorViewModel : ObservableObject, IPageViewModel
+public partial class GeneratorViewModel : ObservableObject
 {
-    public string Title => "";
-
     [ObservableProperty] private string _generatedPassword;
-    [ObservableProperty] private int _passwordLength = 10;
+    [ObservableProperty] private int _passwordLength = 12;
     
     [ObservableProperty] private bool _useLowerCase = true;
     [ObservableProperty] private bool _useUpperCase = true;
     [ObservableProperty] private bool _useNumbers = true;
     [ObservableProperty] private bool _useSymbols = false;
 
-    public GeneratorViewModel() => GeneratePassword();
+    public GeneratorViewModel()
+    {
+    }
 
     [RelayCommand]
-    private void ApplyPassword() => WeakReferenceMessenger.Default.Send(new ApplyPasswordMessage(GeneratedPassword));
-
-    [RelayCommand]
-    private void GeneratePassword() =>
+    private void GeneratePassword()
+    {
         GeneratedPassword = PasswordGenerator.Generate(PasswordLength, UseLowerCase, UseUpperCase, UseNumbers, UseSymbols);
+        WeakReferenceMessenger.Default.Send(new ApplyPasswordMessage(GeneratedPassword));
+    }
+    partial void OnPasswordLengthChanged(int value) => GeneratePassword();
+    partial void OnUseLowerCaseChanged(bool value) => GeneratePassword();
+    partial void OnUseUpperCaseChanged(bool value) => GeneratePassword();
+    partial void OnUseNumbersChanged(bool value) => GeneratePassword();
+    partial void OnUseSymbolsChanged(bool value) => GeneratePassword();
 }
