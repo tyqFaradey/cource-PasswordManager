@@ -1,3 +1,4 @@
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Interfaces;
@@ -29,4 +30,7 @@ public partial class SurveyViewModel(INavigationService navigation, IEntryReposi
     
     [RelayCommand]
     private void ToHome() => navigation.NavigateTo<HomeViewModel>();
+
+    [RelayCommand]
+    private void Copy(string text) => Clipboard.SetText(text);
 }

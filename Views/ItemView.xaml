@@ -6,6 +6,8 @@
              
              d:DesignWidth="350" d:DesignHeight="80"
              
+            
+             
              xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
@@ -23,7 +25,7 @@
     </UserControl.Resources>
     
     
-    <materialDesign:Card Padding="4" UniformCornerRadius="8"
+    <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4"
                          Background="{DynamicResource MaterialDesignPaper}">
          <Grid>
             <Grid.ColumnDefinitions>
@@ -52,7 +54,6 @@
 
                 <Button Command="{Binding CopyPasswordCommand}"
                         ToolTip="Копировать пароль"
-                        materialDesign:RippleAssist.ClipToBounds="True"
                         Foreground="{DynamicResource PrimaryHueMidBrush}">
                     
                     <materialDesign:PackIcon Kind="ContentCopy" Width="16" Height="16"/>

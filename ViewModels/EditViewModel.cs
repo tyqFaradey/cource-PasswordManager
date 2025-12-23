@@ -15,14 +15,20 @@ public partial class EditViewModel(
     : BaseModifyModel(entryRepository, categoryRepository, navigation,
         generatorViewModel), IPreNavigateInitializable
 {
-    public string Title => "Изменение записи";
-    
     private Entry _originalEntry;
 
     public void Init(object parameter)
     {
         if (parameter is not Entry entry) return;
-        _originalEntry = entry;
+        _originalEntry = new Entry
+        {
+            Name = entry.Name,
+            CategoryId = entry.CategoryId,
+            Username =  entry.Username,
+            Password = entry.Password,
+            Email = entry.Email,    
+            URL = entry.URL,
+        };
         NewEntry = entry;
         Password = entry.Password;
         
@@ -34,6 +40,7 @@ public partial class EditViewModel(
     {
         NewEntry.CategoryId = CheckCategory(CategoryText);
         NewEntry.Password = Password;
+        NewEntry.ModifyingDate = DateOnly.FromDateTime(DateTime.Now);
         _entryRepository.Update(NewEntry);
         _navigation.NavigateTo<SurveyViewModel>(NewEntry);
     }

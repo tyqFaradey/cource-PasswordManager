@@ -56,7 +56,12 @@
                                              SecondaryColor="Pink" />
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml"/>
                 <ResourceDictionary Source="Styles/Button/Base.xaml"/>
+                <ResourceDictionary Source="Styles/Button/Copy.xaml"/>
+                <ResourceDictionary Source="Styles/Button/Outlined.xaml"/>
+                
                 <ResourceDictionary Source="Styles/TextBox/Base.xaml"/>
+                <ResourceDictionary Source="Styles/TextBox/PasswordBox.xaml"/>
+
                 <ResourceDictionary Source="Styles/ComboBox/Base.xaml"/>
             </ResourceDictionary.MergedDictionaries> 
         </ResourceDictionary>

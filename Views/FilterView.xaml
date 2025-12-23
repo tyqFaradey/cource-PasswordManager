@@ -20,7 +20,7 @@
         <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
     </UserControl.Resources>
     
-    <materialDesign:Card Padding="4" UniformCornerRadius="4"
+    <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4"
                          Background="{DynamicResource MaterialDesignPaper}">
         <Grid>
             <Grid.RowDefinitions>
@@ -40,7 +40,7 @@
                 
                 <Button Grid.Column="1" Command="{Binding ShowHideFiltersCommand}"
                         Style="{StaticResource Button.Base}" ToolTip="Фильтры">
-                    <materialDesign:PackIcon Kind="Filter" Style="{StaticResource Icon.Base}"/>
+                    <materialDesign:PackIcon Kind="Filter" Style="{StaticResource Button.Icon}"/>
                 </Button>
             </Grid>
 

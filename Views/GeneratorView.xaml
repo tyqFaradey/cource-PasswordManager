@@ -9,44 +9,68 @@
              d:DesignWidth="350" d:DesignHeight="100"
              
              xmlns:views="clr-namespace:Views"
-             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels">
+             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
     
     <d:UserControl.DataContext>
         <viewModels:GeneratorViewModel/>
     </d:UserControl.DataContext>
     
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> 
-            <RowDefinition Height="Auto"/> 
-        </Grid.RowDefinitions>
-        
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
+    <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4"
+                         Background="{DynamicResource MaterialDesignPaper}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
             
-            <xctk:IntegerUpDown Grid.Column="0" Value="{Binding PasswordLength}" 
-                                Minimum="4" Maximum="40" />
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Button Style="{StaticResource Button.Outlined}" 
+                            Command="{Binding DecreaseLengthCommand}">
+                        <materialDesign:PackIcon Kind="Minus" Width="20" Height="20"/>
+                    </Button>
+    
+                    <TextBox Text="{Binding PasswordLength}"
+                             MinWidth="46"
+                             Style="{StaticResource TextBox.Base}" 
+                             materialDesign:TextFieldAssist.HasClearButton="False"
+                             TextAlignment="Center" 
+                             Margin="4,0"/>
+    
+                    <Button Style="{StaticResource Button.Outlined}" 
+                            Command="{Binding IncreaseLengthCommand}">
+                        <materialDesign:PackIcon Kind="Plus" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
+                
+                <UniformGrid Grid.Column="1" Columns="3">
+                    <CheckBox Content="A-Z" IsChecked="{Binding UseUpperCase}" 
+                              Margin="1"/>
             
-            <UniformGrid Grid.Column="1" Columns="2">
-                <CheckBox Content="Lowercase (a-z)" IsEnabled="False"
-                          IsChecked="{Binding UseLowerCase}"/>
-                <CheckBox Content="Uppercase (A-Z)"
-                          IsChecked="{Binding UseUpperCase}"/>
-                <CheckBox Content="Numbers (0-9)" 
-                          IsChecked="{Binding UseNumbers}"/>
-                <CheckBox Content="Symbols (!@#)" 
-                          IsChecked="{Binding UseSymbols}"/>
-            </UniformGrid>
+                    <CheckBox Content="0-9" IsChecked="{Binding UseNumbers}" 
+                              Margin="1"/>
+            
+                    <CheckBox Content="!@#" IsChecked="{Binding UseSymbols}" 
+                              Margin="1"/>
+                </UniformGrid>
+            </Grid>
+
+            
+            <Button Grid.Row="1" Command="{Binding GeneratePasswordCommand}"
+                    Style="{StaticResource Button.Outlined}">
+                
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="Add" Style="{StaticResource Button.Icon}"
+                                             Margin="-8 0 0 0"/>
+                    <TextBlock Text="Добавить" Style="{StaticResource Button.Text}"/>
+                </StackPanel>
+            </Button>
         </Grid>
-        
-        
-        <StackPanel Grid.Row="1">
-            <Button Command="{Binding GeneratePasswordCommand}"
-                    Content="Generate"/>
-        </StackPanel>
-        
-    </Grid>
+    </materialDesign:Card>
 </UserControl>

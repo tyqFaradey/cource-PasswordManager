@@ -4,13 +4,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              
              d:DesignWidth="350" d:DesignHeight="600"
              
              xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
-             xmlns:converters="clr-namespace:Views.Converters"
-             Margin="0 20 0 0">
+             xmlns:converters="clr-namespace:Views.Converters">
     
     <d:UserControl.DataContext>
         <viewModels:AddViewModel/>
@@ -20,78 +20,108 @@
         <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
     </UserControl.Resources>
     
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="auto"/>
-        </Grid.RowDefinitions>
-        
-        <Grid Grid.Row="0">
+    
+    <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4"
+                         Background="{DynamicResource MaterialDesignPaper}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
             
-        </Grid>
-        
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-                <TextBox Text="{Binding NewEntry.Name}"/>
+            <Grid Grid.Row="0">
                 
-                <ComboBox ItemsSource="{Binding Categories}"
-                          Text="{Binding CategoryText, UpdateSourceTrigger=PropertyChanged}"
-                          DisplayMemberPath="Name"
-                          SelectedValuePath="Id"
-                          IsEditable="True"
-                          StaysOpenOnEdit="True">
+            </Grid>
+            
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBox Text="{Binding NewEntry.Name, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource TextBox.Base}"
+                             materialDesign:HintAssist.Hint="Название">
+                    </TextBox>
                     
-                    <i:Interaction.Triggers>
-                        <i:EventTrigger EventName="GotFocus">
-                            <i:ChangePropertyAction PropertyName="IsDropDownOpen" Value="True"/>
-                        </i:EventTrigger>
+                    <ComboBox ItemsSource="{Binding Categories}"
+                              Text="{Binding CategoryText, UpdateSourceTrigger=PropertyChanged}"
+                              DisplayMemberPath="Name"
+                              SelectedValuePath="Id"
+                              IsEditable="True"
+                              StaysOpenOnEdit="True"
+                              
+                              Style="{StaticResource ComboBox.Base}"
+                              materialDesign:TextFieldAssist.HasClearButton="False"
+                              materialDesign:HintAssist.Hint="Категория">
                         
-                        <i:EventTrigger EventName="LossFocus">
-                            <i:ChangePropertyAction PropertyName="IsDropDownOpen" Value="False"/>
-                        </i:EventTrigger>
-                    </i:Interaction.Triggers>
-                </ComboBox>
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="GotFocus">
+                                <i:ChangePropertyAction PropertyName="IsDropDownOpen" Value="True"/>
+                            </i:EventTrigger>
+                            
+                            <i:EventTrigger EventName="LossFocus">
+                                <i:ChangePropertyAction PropertyName="IsDropDownOpen" Value="False"/>
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </ComboBox>
 
-                <TextBox Text="{Binding NewEntry.Username}"/>
-                
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+                    <TextBox Text="{Binding NewEntry.Username, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource TextBox.Base}"
+                             materialDesign:HintAssist.Hint="Логин">
+                    </TextBox>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <PasswordBox Grid.Column="0"
+                                     materialDesign:PasswordBoxAssist.Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource PasswordBox.Base}"
+                                     materialDesign:HintAssist.Hint="Пароль">
+                        </PasswordBox>
+                        
+                        
+                        <Button Grid.Column="1" Command="{Binding ShowGeneratorCommand}"
+                                Style="{StaticResource Button.Base}" ToolTip="Генератор">
+                            <materialDesign:PackIcon Kind="GeneratorPortable" Style="{StaticResource Button.Icon}"/>
+                        </Button>
+                    </Grid>
                     
-                    <TextBox Grid.Column="0" Text="{Binding Password}"/>
+                    <ContentControl Visibility="{Binding IsGeneratorVisible, Converter={StaticResource BoolToVis}}">
+                        <viewModels:GeneratorViewModel/>
+                    </ContentControl>
                     
-                    <Button Grid.Column="1"
-                            Command="{Binding ShowGeneratorCommand}"
-                            Content="Generator"/>
-                </Grid>
-                
-                <ContentControl Visibility="{Binding IsGeneratorVisible, Converter={StaticResource BoolToVis}}">
-                    <viewModels:GeneratorViewModel/>
-                </ContentControl>
-                
-                <TextBox Text="{Binding NewEntry.Email}"/>
-                <TextBox Text="{Binding NewEntry.URL}"/>
-            </StackPanel>
-        </ScrollViewer>
-        
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Command="{Binding SaveCommand}"
-                        Content="Save"/>
-            </StackPanel>
+                    <TextBox Text="{Binding NewEntry.Email, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource TextBox.Base}"
+                             materialDesign:HintAssist.Hint="Почта">
+                    </TextBox>
+                    <TextBox Text="{Binding NewEntry.URL, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource TextBox.Base}"
+                             materialDesign:HintAssist.Hint="URL">
+                    </TextBox>
+                </StackPanel>
+            </ScrollViewer>
             
-            <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Command="{Binding BackCommand}"
-                        Content="Back"/>
-            </StackPanel>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Button Grid.Column="0" Command="{Binding BackCommand}"
+                        Style="{StaticResource Button.Outlined}">
+                    <materialDesign:PackIcon Kind="ArrowBack" Style="{StaticResource Button.Icon}"/>
+                </Button>
+                
+                <Button Grid.Column="1" Command="{Binding SaveCommand}"
+                        Style="{StaticResource Button.Outlined}">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="ContentSave" Style="{StaticResource Button.Icon}"
+                                                 Margin="-8 0 0 0"/>
+                        <TextBlock Text="Сохранить" Style="{StaticResource Button.Text}"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
         </Grid>
-    </Grid>
+    </materialDesign:Card>
 
 </UserControl>

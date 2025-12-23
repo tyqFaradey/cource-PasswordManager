@@ -9,52 +9,138 @@
              
              xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
-             Margin="0 20 0 0">
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
     
     <d:UserControl.DataContext>
         <viewModels:SurveyViewModel/>
     </d:UserControl.DataContext>
     
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="auto"/>
-        </Grid.RowDefinitions>
-        
-        <Grid Grid.Row="0">
+    <UserControl.Resources>
+        <Style TargetType="TextBox" BasedOn="{StaticResource TextBox.Base}">
+            <Setter Property="materialDesign:TextFieldAssist.HasClearButton" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+
+    </UserControl.Resources>
+    
+    <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4"
+                         Background="{DynamicResource MaterialDesignPaper}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
             
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    
+                    <Grid>
+                        <TextBox x:Name="Name" Text="{Binding CurrentEntry.Name}"
+                                 materialDesign:HintAssist.Hint="Название"/>
+                        <Button Command="{Binding CopyCommand}"
+                                CommandParameter="{Binding ElementName=Name, Path=Text}"
+                                HorizontalAlignment="Right" Margin="4 4 8 4"
+                                Style="{StaticResource Button.Copy}">
+                            <materialDesign:PackIcon Kind="ContentCopy" Width="16" Height="16"/>
+                        </Button>
+                    </Grid>
+                    
+                    <TextBox Text="{Binding CurrentEntry.Category.Name}"
+                             materialDesign:HintAssist.Hint="Категория"/>
+                    
+                    <Grid>
+                        <TextBox x:Name="UserName" Text="{Binding CurrentEntry.Username}" 
+                                 materialDesign:HintAssist.Hint="Логин"/>
+                        <Button Command="{Binding CopyCommand}"
+                                CommandParameter="{Binding ElementName=UserName, Path=(materialDesign:PasswordBoxAssist.Password)}"
+                                HorizontalAlignment="Right" Margin="4 4 8 4"
+                                Style="{StaticResource Button.Copy}">
+                            <materialDesign:PackIcon Kind="ContentCopy" Width="16" Height="16"/>
+                        </Button>
+                    </Grid>
+                    
+                    
+                    <Grid>
+                        <PasswordBox x:Name="Pass" materialDesign:PasswordBoxAssist.Password="{Binding CurrentEntry.Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     PreviewKeyDown="PasswordBox_PreviewKeyDown"
+                                     ContextMenu="{x:Null}"
+                                     Padding="12,8,40,8"
+                                     Style="{StaticResource PasswordBox.Base}"
+                                     materialDesign:HintAssist.Hint="Пароль">
+                        </PasswordBox>
+                        <Button Command="{Binding CopyCommand}"
+                                CommandParameter="{Binding ElementName=Pass, Path=(materialDesign:PasswordBoxAssist.Password)}"
+                                HorizontalAlignment="Right" Margin="4 4 8 4"
+                                Style="{StaticResource Button.Copy}">
+                            <materialDesign:PackIcon Kind="ContentCopy" Width="16" Height="16"/>
+                        </Button>
+                    </Grid>
+                    
+                    
+                    <Grid>
+                        <TextBox x:Name="Email" Text="{Binding CurrentEntry.Email}" 
+                                 materialDesign:HintAssist.Hint="Почта"/>
+                        <Button Command="{Binding CopyCommand}"
+                                CommandParameter="{Binding ElementName=Email, Path=Text}"
+                                HorizontalAlignment="Right" Margin="4 4 8 4"
+                                Style="{StaticResource Button.Copy}">
+                            <materialDesign:PackIcon Kind="ContentCopy" Width="16" Height="16"/>
+                        </Button>
+                    </Grid>
+                    
+                    <Grid>
+                        <TextBox x:Name="URL" Text="{Binding CurrentEntry.URL}" 
+                                 materialDesign:HintAssist.Hint="URL"/>
+                        <Button Command="{Binding CopyCommand}"
+                                CommandParameter="{Binding ElementName=URL, Path=Text}"
+                                HorizontalAlignment="Right" Margin="4 4 8 4"
+                                Style="{StaticResource Button.Copy}">
+                            <materialDesign:PackIcon Kind="ContentCopy" Width="16" Height="16"/>
+                        </Button>
+                    </Grid>
+                    
+                    
+                    
+                    
+                    <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                        <Run Text="Добавлен: "/>
+                        <Run Text="{Binding CurrentEntry.AddingDate}"/>
+                    </TextBlock>
+                    
+                    <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                        <Run Text="Обновлен: "/>
+                        <Run Text="{Binding CurrentEntry.ModifyingDate}"/>
+                    </TextBlock>
+                </StackPanel>
+            </ScrollViewer>
+            
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Command="{Binding ToHomeCommand}"
+                        Style="{StaticResource Button.Outlined}">
+                    <materialDesign:PackIcon Kind="ArrowBack" Style="{StaticResource Button.Icon}"/>
+                </Button>
+                
+                <Button Grid.Column="1" Command="{Binding ToEditCommand}"
+                        Style="{StaticResource Button.Outlined}">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Edit" Style="{StaticResource Button.Icon}"
+                                                 Margin="-8 0 0 0"/>
+                        <TextBlock Text="Редактировать" Style="{StaticResource Button.Text}"/>
+                    </StackPanel>
+                </Button>
+                
+                <Button Grid.Column="2" Command="{Binding DeleteCommand}"
+                        Style="{StaticResource Button.Outlined.Warning}">
+                    <materialDesign:PackIcon Kind="Delete" Style="{StaticResource Button.Icon}"/>
+                </Button>
+                
+            </Grid>
         </Grid>
-        
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-                <TextBox Text="{Binding CurrentEntry.Name}"/>
-                <TextBox Text="{Binding CurrentEntry.Category.Name}"/>
-                <TextBox Text="{Binding CurrentEntry.Username}"/>
-                <TextBox Text="{Binding CurrentEntry.Password}"/>
-                <TextBox Text="{Binding CurrentEntry.Email}"/>
-                <TextBox Text="{Binding CurrentEntry.URL}"/>
-            </StackPanel>
-        </ScrollViewer>
-        
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center">
-                <Button Command="{Binding ToEditCommand}"
-                        Content="Edit"/>
-            </StackPanel>
-            <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button Command="{Binding DeleteCommand}"
-                        Content="Delete"/>
-            </StackPanel>
-            <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <Button Command="{Binding ToHomeCommand}"
-                        Content="Back"/>
-            </StackPanel>
-        </Grid>
-    </Grid>
+    </materialDesign:Card>
 </UserControl>

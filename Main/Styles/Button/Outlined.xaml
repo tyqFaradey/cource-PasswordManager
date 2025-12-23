@@ -1,0 +1,34 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    
+                    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    
+    <Style x:Key="Button.Outlined" TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+        <Setter Property="MinWidth" Value="40"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="4"/>
+        
+        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="8" />
+        <Setter Property="materialDesign:RippleAssist.ClipToBounds" Value="True" />
+        <Setter Property="materialDesign:RippleAssist.IsDisabled" Value="True" />
+    </Style>
+    
+    <Style x:Key="Button.Outlined.Warning" TargetType="Button" BasedOn="{StaticResource Button.Outlined}">
+        <Setter Property="Foreground" Value="#D32F2F" />
+        <Setter Property="BorderBrush" Value="#D32F2F" />
+    
+        <Style.Triggers>
+            <!-- При наведении делаем чуть светлее -->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#EF5350" />
+                <Setter Property="BorderBrush" Value="#EF5350" />
+            </Trigger>
+            <!-- При нажатии делаем темнее -->
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#B71C1C" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    
+</ResourceDictionary>
