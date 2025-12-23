@@ -1,0 +1,96 @@
+<UserControl x:Class="Views.SubscriptionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             
+             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
+             xmlns:converters="clr-namespace:Views.Converters">
+    
+        
+    <UserControl.Resources>
+        <converters:InvertBooleanConverter x:Key="InvertBooleanConverter" />
+    </UserControl.Resources>
+
+    <d:UserControl.DataContext>
+        <viewModels:SubscriptionViewModel/>
+    </d:UserControl.DataContext>
+    
+    <Grid VerticalAlignment="Center" MaxWidth="500">
+        <materialDesign:Card Padding="20" UniformCornerRadius="12">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,24">
+                    <TextBlock Text="Подписка" Style="{StaticResource MaterialDesignHeadline5TextBlock}"/>
+                </StackPanel>
+                
+                <TextBlock Text="Выберите период:" Margin="0,0,0,10" Opacity="0.6"/>
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <RadioButton Grid.Column="0" Style="{StaticResource MaterialDesignChoiceChipRadioButton}"
+                                 Content="Месяц (100₽)" 
+                                 IsChecked="{Binding IsYearly, Converter={StaticResource InvertBooleanConverter}}"
+                                 HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
+                    
+                    <RadioButton Grid.Column="1" Style="{StaticResource MaterialDesignChoiceChipRadioButton}"
+                                 Content="Год (1000₽)" 
+                                 IsChecked="{Binding IsYearly}"
+                                 HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
+                </Grid>
+
+                <!-- Итоговая цена -->
+                <TextBlock Text="{Binding PriceText}" 
+                           HorizontalAlignment="Center" 
+                           FontWeight="Bold" FontSize="18" 
+                           Margin="0,0,0,0"/>
+                
+                <Separator Margin="0,0,0,24"/>
+                
+                <TextBlock Text="Банковская карта:" Margin="0,0,0,0" Opacity="0.6"/>
+                
+                <TextBox Text="{Binding CardNumber}"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         materialDesign:HintAssist.Hint="0000 0000 0000 0000"
+                         materialDesign:TextFieldAssist.LeadingIcon="CreditCard"
+                         Margin="0,0,0,15"/>
+
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- Срок -->
+                    <TextBox Grid.Column="0" Text="{Binding ExpiryDate}"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             materialDesign:HintAssist.Hint="MM / YY"
+                             Margin="0,0,5,0"/>
+                    <!-- CVC -->
+                    <TextBox Grid.Column="1" Text="{Binding Cvc}"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             materialDesign:HintAssist.Hint="CVC"
+                             MaxLength="3"
+                             Margin="5,0,0,0"/>
+                </Grid>
+
+                <TextBox Text="{Binding HolderName}"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         materialDesign:HintAssist.Hint="Имя владельца (CARD HOLDER)"
+                         Margin="0,0,0,25"/>
+
+                <!-- Кнопка Оплаты -->
+                <Button Command="{Binding PayCommand}"
+                        Content="Оплатить и войти"
+                        Style="{StaticResource Button.Outlined}" FontSize="16"/>
+                
+                <!-- Кнопка Выход -->
+                <Button Command="{Binding LogoutCommand}"
+                        Content="Выйти"
+                        Style="{StaticResource Button.Outlined}"/>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</UserControl>
