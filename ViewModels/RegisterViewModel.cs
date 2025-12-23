@@ -7,6 +7,7 @@ using Database;
 using Interfaces;
 using Services;
 using Models;
+using Utilities;
 
 namespace ViewModels;
 
@@ -15,23 +16,38 @@ public partial class RegisterViewModel(
     MyDbContext dbContext,
     INavigationService navigation,
     SessionContext session)
-    : ObservableObject, IPageViewModel
+    : ObservableObject
 {
-    public string Title => "Регистрация";
-    
     [ObservableProperty] private string _password;
     [ObservableProperty] private string _confirmation;
+    
+    [ObservableProperty] private string _errorMessage = string.Empty;
+    [ObservableProperty] private bool _showErrorMessage = false;
+    
+    private PasswordCheckResult _validationPassword = new();
+    
     
     [RelayCommand]
     private void Register()
     {
-        if (Password.Length == 0)
-        {
-            return;
-        }
+        _validationPassword = PasswordValidator.Validate(Password);
+        ErrorMessage = "Пароль должен содержать: \n";
         
+        if (!_validationPassword.HasMinLength) ErrorMessage += "    минимум 8 символов"+"\n";
+        if (!_validationPassword.HasLowerCase) ErrorMessage += "    Латинские строчные буквы (a-z)"+"\n";
+        if (!_validationPassword.HasUpperCase) ErrorMessage += "    Латинские заглавные буквы (A-Z)"+"\n";
+        if (!_validationPassword.HasDigit) ErrorMessage += "    цифры (0-9)"+"\n";
+        if (!_validationPassword.HasSymbol) ErrorMessage += "   символы (!$*&)"+"\n";
+        Console.WriteLine(ErrorMessage);
+        ShowErrorMessage = !_validationPassword.IsValid;
+        Console.WriteLine(ShowErrorMessage);
+        if (!_validationPassword.IsValid) return;
+
+
         if (Password != Confirmation)
         {
+            ShowErrorMessage = true;
+            ErrorMessage = "Пароли не совпадают";
             return;
         }
         
