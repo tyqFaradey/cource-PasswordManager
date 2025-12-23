@@ -7,8 +7,7 @@
              xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
              xmlns:converters="clr-namespace:Views.Converters"
-             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-             Margin="0 20 0 0">
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
     
     <d:UserControl.DataContext>
         <viewModels:RegisterViewModel/>
@@ -32,8 +31,7 @@
                              materialDesign:PasswordBoxAssist.Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                 </PasswordBox>
                 
-                <PasswordBox x:Name="PasswordComf"
-                             Style="{StaticResource PasswordBox.Base}"
+                <PasswordBox Style="{StaticResource PasswordBox.Base}"
                              materialDesign:HintAssist.Hint="Мастер-пароль"
                              materialDesign:TextFieldAssist.LeadingIcon="KeyVariant"
                              materialDesign:PasswordBoxAssist.Password="{Binding Confirmation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
