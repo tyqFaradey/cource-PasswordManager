@@ -20,98 +20,94 @@
         <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
     </UserControl.Resources>
     
-    
-    <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4"
-                         Background="{DynamicResource MaterialDesignPaper}">
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="auto"/>
             </Grid.RowDefinitions>
             
-            <Grid Grid.Row="0">
-                
-            </Grid>
-            
-            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <TextBox Text="{Binding NewEntry.Name, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource TextBox.Base}"
-                             materialDesign:HintAssist.Hint="Название">
-                    </TextBox>
-                    
-                    <ComboBox ItemsSource="{Binding Categories}"
-                              Text="{Binding CategoryText, UpdateSourceTrigger=PropertyChanged}"
-                              DisplayMemberPath="Name"
-                              SelectedValuePath="Id"
-                              IsEditable="True"
-                              StaysOpenOnEdit="True"
-                              
-                              Style="{StaticResource ComboBox.Base}"
-                              materialDesign:TextFieldAssist.HasClearButton="False"
-                              materialDesign:HintAssist.Hint="Категория"/>
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4">
+                    <StackPanel>
+                        <TextBox Text="{Binding NewEntry.Name, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TextBox.Base}"
+                                 materialDesign:HintAssist.Hint="Название">
+                        </TextBox>
+                        
+                        <ComboBox ItemsSource="{Binding Categories}"
+                                  Text="{Binding CategoryText, UpdateSourceTrigger=PropertyChanged}"
+                                  DisplayMemberPath="Name"
+                                  SelectedValuePath="Id"
+                                  IsEditable="True"
+                                  StaysOpenOnEdit="True"
+                                  
+                                  Style="{StaticResource ComboBox.Base}"
+                                  materialDesign:TextFieldAssist.HasClearButton="False"
+                                  materialDesign:HintAssist.Hint="Категория"/>
 
-                    <TextBox Text="{Binding NewEntry.Username, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource TextBox.Base}"
-                             materialDesign:HintAssist.Hint="Логин">
-                    </TextBox>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                        <TextBox Text="{Binding NewEntry.Username, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TextBox.Base}"
+                                 materialDesign:HintAssist.Hint="Логин">
+                        </TextBox>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <PasswordBox Grid.Column="0"
+                                         materialDesign:PasswordBoxAssist.Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource PasswordBox.Base}"
+                                         
+                                         materialDesign:HintAssist.Hint="Пароль">
+                            </PasswordBox>
+                            
+                            
+                            <Button Grid.Column="1" Command="{Binding ShowGeneratorCommand}"
+                                    Style="{StaticResource Button.Base}" ToolTip="Генератор">
+                                <materialDesign:PackIcon Kind="GeneratorPortable" Style="{StaticResource Button.Icon}"/>
+                            </Button>
+                        </Grid>
                         
-                        <PasswordBox Grid.Column="0"
-                                     materialDesign:PasswordBoxAssist.Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                     Style="{StaticResource PasswordBox.Base}"
-                                     
-                                     materialDesign:HintAssist.Hint="Пароль">
-                        </PasswordBox>
+                        <ContentControl Visibility="{Binding IsGeneratorVisible, Converter={StaticResource BoolToVis}}">
+                            <viewModels:GeneratorViewModel/>
+                        </ContentControl>
                         
-                        
-                        <Button Grid.Column="1" Command="{Binding ShowGeneratorCommand}"
-                                Style="{StaticResource Button.Base}" ToolTip="Генератор">
-                            <materialDesign:PackIcon Kind="GeneratorPortable" Style="{StaticResource Button.Icon}"/>
-                        </Button>
-                    </Grid>
-                    
-                    <ContentControl Visibility="{Binding IsGeneratorVisible, Converter={StaticResource BoolToVis}}">
-                        <viewModels:GeneratorViewModel/>
-                    </ContentControl>
-                    
-                    <TextBox Text="{Binding NewEntry.Email, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource TextBox.Base}"
-                             materialDesign:HintAssist.Hint="Почта">
-                    </TextBox>
-                    <TextBox Text="{Binding NewEntry.URL, UpdateSourceTrigger=PropertyChanged}"
-                             Style="{StaticResource TextBox.Base}"
-                             materialDesign:HintAssist.Hint="URL">
-                    </TextBox>
-                </StackPanel>
+                        <TextBox Text="{Binding NewEntry.Email, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TextBox.Base}"
+                                 materialDesign:HintAssist.Hint="Почта">
+                        </TextBox>
+                        <TextBox Text="{Binding NewEntry.URL, UpdateSourceTrigger=PropertyChanged}"
+                                 Style="{StaticResource TextBox.Base}"
+                                 materialDesign:HintAssist.Hint="URL">
+                        </TextBox>
+                    </StackPanel>
+                </materialDesign:Card>
             </ScrollViewer>
             
-            <Grid Grid.Row="2">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+            <materialDesign:Card Grid.Row="1" Padding="4" UniformCornerRadius="8"
+                                 Background="{DynamicResource MaterialDesignPaper}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
                 
-                <Button Grid.Column="0" Command="{Binding BackCommand}"
-                        Style="{StaticResource Button.Outlined}">
-                    <materialDesign:PackIcon Kind="ArrowBack" Style="{StaticResource Button.Icon}"/>
-                </Button>
+                    <Button Grid.Column="0" Command="{Binding BackCommand}"
+                            Style="{StaticResource Button.Outlined}">
+                        <materialDesign:PackIcon Kind="ArrowBack" Style="{StaticResource Button.Icon}"/>
+                    </Button>
                 
-                <Button Grid.Column="1" Command="{Binding SaveCommand}"
-                        Style="{StaticResource Button.Outlined}">
-                    <StackPanel Orientation="Horizontal">
-                        <materialDesign:PackIcon Kind="ContentSave" Style="{StaticResource Button.Icon}"
-                                                 Margin="-8 0 0 0"/>
-                        <TextBlock Text="Сохранить" Style="{StaticResource Button.Text}"/>
-                    </StackPanel>
-                </Button>
-            </Grid>
+                    <Button Grid.Column="1" Command="{Binding SaveCommand}"
+                            Style="{StaticResource Button.Outlined}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ContentSave" Style="{StaticResource Button.Icon}"
+                                                     Margin="-8 0 0 0"/>
+                            <TextBlock Text="Сохранить" Style="{StaticResource Button.Text}"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </materialDesign:Card>
         </Grid>
-    </materialDesign:Card>
 
 </UserControl>
