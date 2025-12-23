@@ -37,7 +37,7 @@ public partial class RegisterViewModel(
         
         CreateAccount(Password);
 
-        navigation.NavigateTo<HomeViewModel>();
+        navigation.NavigateTo<SubscriptionViewModel>();
     }
     
     private void CreateAccount(string password)
@@ -45,7 +45,7 @@ public partial class RegisterViewModel(
         var salt = securityService.GenerateSalt();
         var hash = securityService.HashPassword(password, salt);
             
-        var user = new AppUser { Salt = salt, PasswordHash = hash };
+        var user = new AppUser { Salt = salt, PasswordHash = hash, SubscriptionExpiresAt = DateTime.MinValue };
             
         dbContext.AppUser.Add(user);
         dbContext.SaveChanges();

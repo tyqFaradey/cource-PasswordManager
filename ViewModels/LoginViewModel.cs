@@ -43,7 +43,9 @@ public partial class LoginViewModel : ObservableObject, IPageViewModel
         {
             _session.CurrentKey = _securityService.GenerateKey(Password, user.Salt);
             Password = string.Empty;
-            _navigation.NavigateTo<HomeViewModel>();
+            
+            if (user.SubscriptionExpiresAt > DateTime.Now) _navigation.NavigateTo<HomeViewModel>();
+            else _navigation.NavigateTo<SubscriptionViewModel>();
         }
         else
         {
