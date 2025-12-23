@@ -15,5 +15,5 @@ public partial class HomeViewModel(INavigationService navigation, ListViewModel 
     private void ToAdding() => navigation.NavigateTo<AddViewModel>();
     
     [RelayCommand]
-    private void ToGenerator() => navigation.NavigateTo<GeneratorViewModel>();
+    private void ToSubscription() => navigation.NavigateTo<SubscriptionSurveyViewModel>();
 }

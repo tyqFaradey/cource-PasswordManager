@@ -43,6 +43,10 @@
         <DataTemplate DataType="{x:Type viewModels:EditViewModel}">
             <views:AddView/>
         </DataTemplate>
+            
+        <DataTemplate DataType="{x:Type viewModels:SubscriptionSurveyViewModel}">
+            <views:SubscriptionSurveyView/>
+        </DataTemplate>
         
         <DataTemplate DataType="{x:Type viewModels:GeneratorViewModel}">
             <views:GeneratorView/>

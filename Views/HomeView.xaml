@@ -6,7 +6,6 @@
              
              d:DesignWidth="350" d:DesignHeight="600"
              
-             xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
     
@@ -20,31 +19,34 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         
-        <ContentControl Grid.Row="0" Content="{Binding InnerListViewModel}"/>
+        <ContentControl Grid.Column="0" Content="{Binding InnerListViewModel}"/>
         
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            
-            <Button Grid.Column="0" Command="{Binding ToAddingCommand}"
-                    Style="{StaticResource Button.Outlined}">
+        <materialDesign:Card Grid.Row="1" Padding="4" UniformCornerRadius="8"
+                             Background="{DynamicResource MaterialDesignPaper}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
                 
-                <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Add" Style="{StaticResource Button.Icon}"
-                                             Margin="-8 0 0 0"/>
-                    <TextBlock Text="Добавить" Style="{StaticResource Button.Text}"/>
-                </StackPanel>
-            </Button>
-            
-            <Button Grid.Column="1" Command="{Binding }"
-                    Style="{StaticResource Button.Outlined}">
-                
-                <materialDesign:PackIcon Kind="Subscriptions" Style="{StaticResource Button.Icon}"/>
+                <Button Grid.Column="0" Command="{Binding ToAddingCommand}"
+                        Style="{StaticResource Button.Outlined}">
                     
-            </Button>
-            
-        </Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Add" Style="{StaticResource Button.Icon}"
+                                                 Margin="-8 0 0 0"/>
+                        <TextBlock Text="Добавить" Style="{StaticResource Button.Text}"/>
+                    </StackPanel>
+                </Button>
+                
+                <Button Grid.Column="1" Command="{Binding ToSubscriptionCommand}"
+                        Style="{StaticResource Button.Outlined}">
+                    
+                    <materialDesign:PackIcon Kind="Subscriptions" Style="{StaticResource Button.Icon}"/>
+                        
+                </Button>
+                
+            </Grid>
+        </materialDesign:Card>
     </Grid>
 </UserControl>
