@@ -33,11 +33,11 @@ public partial class RegisterViewModel(
         _validationPassword = PasswordValidator.Validate(Password);
         ErrorMessage = "Пароль должен содержать: \n";
         
-        if (!_validationPassword.HasMinLength) ErrorMessage += "    минимум 8 символов"+"\n";
-        if (!_validationPassword.HasLowerCase) ErrorMessage += "    Латинские строчные буквы (a-z)"+"\n";
-        if (!_validationPassword.HasUpperCase) ErrorMessage += "    Латинские заглавные буквы (A-Z)"+"\n";
-        if (!_validationPassword.HasDigit) ErrorMessage += "    цифры (0-9)"+"\n";
-        if (!_validationPassword.HasSymbol) ErrorMessage += "   символы (!$*&)"+"\n";
+        if (!_validationPassword.HasMinLength) ErrorMessage += "минимум 8 символов"+"\n";
+        if (!_validationPassword.HasLowerCase) ErrorMessage += "Латинские строчные буквы (a-z)"+"\n";
+        if (!_validationPassword.HasUpperCase) ErrorMessage += "Латинские заглавные буквы (A-Z)"+"\n";
+        if (!_validationPassword.HasDigit) ErrorMessage += "цифры (0-9)"+"\n";
+        if (!_validationPassword.HasSymbol) ErrorMessage += "символы (!$*&)";
         Console.WriteLine(ErrorMessage);
         ShowErrorMessage = !_validationPassword.IsValid;
         Console.WriteLine(ShowErrorMessage);

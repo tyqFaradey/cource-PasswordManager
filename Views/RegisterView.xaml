@@ -27,28 +27,22 @@
                            Margin="0 0 0 24"
                            TextWrapping="Wrap"/>
                 
-                <Border Background="#FFEBEE" 
-                        BorderBrush="{DynamicResource MaterialDesignValidationErrorBrush}" 
-                        BorderThickness="1" 
-                        CornerRadius="4" 
-                        Padding="10,5"
-                        Margin="0,0,0,15"
+                <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4" HorizontalAlignment="Center"
+                                     Background="{DynamicResource MaterialDesignPaper}"
                         Visibility="{Binding ShowErrorMessage, Converter={StaticResource BoolToVis}}">
     
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <!-- Иконка ошибки -->
                         <materialDesign:PackIcon Kind="AlertCircleOutline" 
                                                  Foreground="{DynamicResource MaterialDesignValidationErrorBrush}" 
                                                  VerticalAlignment="Center" 
                                                  Width="20" Height="20" Margin="0,0,10,0"/>
-        
-                        <!-- Текст ошибки -->
+                        
                         <TextBlock Text="{Binding ErrorMessage}" 
                                    Foreground="{DynamicResource MaterialDesignValidationErrorBrush}" 
                                    VerticalAlignment="Center" 
                                    TextWrapping="Wrap"/>
                     </StackPanel>
-                </Border>
+                </materialDesign:Card>
                 
                 <PasswordBox x:Name="Password"
                              Style="{StaticResource PasswordBox.Base}"
