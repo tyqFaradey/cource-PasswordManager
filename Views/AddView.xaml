@@ -50,18 +50,7 @@
                               
                               Style="{StaticResource ComboBox.Base}"
                               materialDesign:TextFieldAssist.HasClearButton="False"
-                              materialDesign:HintAssist.Hint="Категория">
-                        
-                        <i:Interaction.Triggers>
-                            <i:EventTrigger EventName="GotFocus">
-                                <i:ChangePropertyAction PropertyName="IsDropDownOpen" Value="True"/>
-                            </i:EventTrigger>
-                            
-                            <i:EventTrigger EventName="LossFocus">
-                                <i:ChangePropertyAction PropertyName="IsDropDownOpen" Value="False"/>
-                            </i:EventTrigger>
-                        </i:Interaction.Triggers>
-                    </ComboBox>
+                              materialDesign:HintAssist.Hint="Категория"/>
 
                     <TextBox Text="{Binding NewEntry.Username, UpdateSourceTrigger=PropertyChanged}"
                              Style="{StaticResource TextBox.Base}"
