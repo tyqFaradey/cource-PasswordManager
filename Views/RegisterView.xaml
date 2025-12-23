@@ -7,24 +7,47 @@
              xmlns:views="clr-namespace:Views"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
              xmlns:converters="clr-namespace:Views.Converters"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              Margin="0 20 0 0">
     
     <d:UserControl.DataContext>
         <viewModels:RegisterViewModel/>
     </d:UserControl.DataContext>
     
-    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
-        <StackPanel>
-            <TextBlock Text="Создание Мастер-пароля" 
-                       HorizontalAlignment="Center"/>
+    <Grid VerticalAlignment="Center">
+        <materialDesign:Card Padding="4 24 4 24" UniformCornerRadius="8"  Margin="4" 
+                             Background="{DynamicResource MaterialDesignPaper}">
             
-            <TextBox Text="{Binding Password}"/>
-            <TextBox Text="{Binding Confirmation}"/>
-
-            <Button Content="Создать"
-                    Command="{Binding RegisterCommand}"
-                    IsDefault="True"/>
-            
-        </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Регистрация"
+                           TextAlignment="Center"
+                           FontSize="25"
+                           Margin="0 0 0 24"
+                           TextWrapping="Wrap"/>
+                
+                <PasswordBox x:Name="Password"
+                             Style="{StaticResource PasswordBox.Base}"
+                             materialDesign:HintAssist.Hint="Мастер-пароль"
+                             materialDesign:TextFieldAssist.LeadingIcon="KeyVariant"
+                             materialDesign:PasswordBoxAssist.Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                </PasswordBox>
+                
+                <PasswordBox x:Name="PasswordComf"
+                             Style="{StaticResource PasswordBox.Base}"
+                             materialDesign:HintAssist.Hint="Мастер-пароль"
+                             materialDesign:TextFieldAssist.LeadingIcon="KeyVariant"
+                             materialDesign:PasswordBoxAssist.Password="{Binding Confirmation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                </PasswordBox>
+                
+                <Button Command="{Binding RegisterCommand}"
+                        CommandParameter="{Binding ElementName=Password, Path=(materialDesign:PasswordBoxAssist.Password)}"
+                        IsDefault="True"
+                        Style="{StaticResource Button.Outlined}"
+                        Content="Зарегистрироваться" 
+                        FontWeight="Bold">
+                </Button>
+            </StackPanel>
+        </materialDesign:Card>
+        
     </Grid>
 </UserControl>

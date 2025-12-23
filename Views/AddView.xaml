@@ -76,6 +76,7 @@
                         <PasswordBox Grid.Column="0"
                                      materialDesign:PasswordBoxAssist.Password="{Binding Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      Style="{StaticResource PasswordBox.Base}"
+                                     
                                      materialDesign:HintAssist.Hint="Пароль">
                         </PasswordBox>
                         

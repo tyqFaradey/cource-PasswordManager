@@ -16,7 +16,6 @@ public static class HostExtensions
             using var scope = host.Services.CreateScope();
             var initializer = scope.ServiceProvider.GetRequiredService<DataBaseInitializeService>();
             initializer.Initialize();
-            initializer.SeedData();
         }
         
         public void CheckUser()
@@ -36,7 +35,5 @@ public static class HostExtensions
                 navigation.NavigateTo<RegisterViewModel>();
             }
         }
-        
-        
     }
 }

@@ -103,12 +103,12 @@
                     
                     
                     
-                    <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                    <TextBlock Style="{StaticResource TextBlock.Secondary}">
                         <Run Text="Добавлен: "/>
                         <Run Text="{Binding CurrentEntry.AddingDate}"/>
                     </TextBlock>
                     
-                    <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                    <TextBlock Style="{StaticResource TextBlock.Secondary}">
                         <Run Text="Обновлен: "/>
                         <Run Text="{Binding CurrentEntry.ModifyingDate}"/>
                     </TextBlock>

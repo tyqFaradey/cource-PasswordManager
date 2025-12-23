@@ -66,9 +66,9 @@
                     Style="{StaticResource Button.Outlined}">
                 
                 <StackPanel Orientation="Horizontal">
-                    <materialDesign:PackIcon Kind="Add" Style="{StaticResource Button.Icon}"
+                    <materialDesign:PackIcon Kind="Refresh" Style="{StaticResource Button.Icon}"
                                              Margin="-8 0 0 0"/>
-                    <TextBlock Text="Добавить" Style="{StaticResource Button.Text}"/>
+                    <TextBlock Text="Генерировать" Style="{StaticResource Button.Text}"/>
                 </StackPanel>
             </Button>
         </Grid>
