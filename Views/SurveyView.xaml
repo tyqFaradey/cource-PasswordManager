@@ -23,18 +23,16 @@
 
     </UserControl.Resources>
     
-    <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4"
-                         Background="{DynamicResource MaterialDesignPaper}">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="auto"/>
-            </Grid.RowDefinitions>
-            
-            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4">
                 <StackPanel>
-                    
                     <Grid>
                         <TextBox x:Name="Name" Text="{Binding CurrentEntry.Name}"
                                  materialDesign:HintAssist.Hint="Название"/>
@@ -103,19 +101,22 @@
                     
                     
                     
-                    <TextBlock Style="{StaticResource TextBlock.Secondary}">
+                    <TextBlock Style="{StaticResource TextBlock.Secondary}" Opacity="0.6">
                         <Run Text="Добавлен: "/>
                         <Run Text="{Binding CurrentEntry.AddingDate}"/>
                     </TextBlock>
                     
-                    <TextBlock Style="{StaticResource TextBlock.Secondary}">
+                    <TextBlock Style="{StaticResource TextBlock.Secondary}" Opacity="0.6">
                         <Run Text="Обновлен: "/>
                         <Run Text="{Binding CurrentEntry.ModifyingDate}"/>
                     </TextBlock>
                 </StackPanel>
-            </ScrollViewer>
-            
-            <Grid Grid.Row="2">
+            </materialDesign:Card>
+        </ScrollViewer>
+        
+        <materialDesign:Card Grid.Row="2" Padding="4" UniformCornerRadius="8"
+                             Background="{DynamicResource MaterialDesignPaper}">
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
@@ -139,8 +140,7 @@
                         Style="{StaticResource Button.Outlined.Warning}">
                     <materialDesign:PackIcon Kind="Delete" Style="{StaticResource Button.Icon}"/>
                 </Button>
-                
             </Grid>
-        </Grid>
-    </materialDesign:Card>
+        </materialDesign:Card>
+    </Grid>
 </UserControl>
