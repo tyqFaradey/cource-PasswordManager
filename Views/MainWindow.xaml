@@ -10,7 +10,12 @@
         
         WindowStyle="None"
         
-        Height="600" Width="350" ResizeMode="NoResize"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        FontSize="14"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        
+        Height="600" Width="400" ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
     
     <d:UserControl.DataContext>
@@ -27,8 +32,8 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-                    
-            <TextBlock Grid.Column="0" Text="{Binding CurrentView.Title}"/>
+            <!--        
+            <TextBlock Grid.Column="0" Text="{Binding CurrentView.Title}"/> -->
         </Grid>
         
         <ContentControl Content="{Binding CurrentView}"/>

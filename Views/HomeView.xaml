@@ -27,9 +27,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             
-            <Button Grid.Column="1" HorizontalAlignment="Center"
-                    Command="{Binding ToAddingCommand}"
-                    Content="Новая запись"/>
+            
             
         </Grid>
         
@@ -41,6 +39,10 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
+            
+            <Button Grid.Column="1" HorizontalAlignment="Center"
+                    Command="{Binding ToAddingCommand}"
+                    Content="Добавить"/>
             
         </Grid>
     </Grid>

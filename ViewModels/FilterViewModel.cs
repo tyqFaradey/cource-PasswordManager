@@ -19,7 +19,8 @@ public partial class FilterViewModel : ObservableObject
     [ObservableProperty] private string _searchText = string.Empty;
     [ObservableProperty] private Category? _selectedCategory;
     [ObservableProperty] private string? _selectedEmail = null;
-    [ObservableProperty] private DateOnly? _selectedDate = null;
+    
+    [ObservableProperty] private bool _isFiltersVisible = false;
     
     public ObservableCollection<Category> Categories { get; } = [];
     public ObservableCollection<string> Emails { get; } = [];
@@ -33,12 +34,11 @@ public partial class FilterViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SetFilters()
+    private void ShowHideFilters()
     {
-        SearchText = string.Empty;
+        IsFiltersVisible = !IsFiltersVisible;
         SelectedCategory = null;
         SelectedEmail = null;
-        SelectedDate = null;
     }
     
     partial void OnSearchTextChanged(string value)
@@ -56,12 +56,6 @@ public partial class FilterViewModel : ObservableObject
     partial void OnSelectedEmailChanged(string? value)
     {
         _filter = _filter with { Email = value };
-        ApplyFilter();
-    }
-    
-    partial void OnSelectedDateChanged(DateOnly? value)
-    {
-        _filter = _filter with { AddingDate = value };
         ApplyFilter();
     }
     

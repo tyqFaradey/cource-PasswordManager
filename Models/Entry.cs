@@ -14,6 +14,5 @@ public class Entry
     public DateOnly ModifyingDate { get; set; } = DateOnly.FromDateTime(DateTime.Now);
     public DateOnly AddingDate { get; set; } = DateOnly.FromDateTime(DateTime.Now);
     public int CategoryId { get; set; } = 0;
-    [ForeignKey(nameof(CategoryId))]
-    public virtual Category Category { get; set; }
-}
+    [ForeignKey(nameof(CategoryId))] public virtual Category Category { get; set; }
+} 

@@ -42,12 +42,12 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel, IRecipi
         var data = _categoryRepository.GetAll();
         Categories.Clear();
         foreach (var c in data) Categories.Add(c);
-        CategoryText = Categories.First(c => c.Id == 1).Name;
+        CategoryText = Categories.First().Name;
     }
 
     protected int CheckCategory(string catText)
     {
-        if (string.IsNullOrWhiteSpace(catText)) return 1;
+        if (string.IsNullOrWhiteSpace(catText)) return Categories.First().Id;
         
         var existingCategory = Categories.FirstOrDefault(c => 
             c.Name.Equals(catText.Trim(), StringComparison.OrdinalIgnoreCase));

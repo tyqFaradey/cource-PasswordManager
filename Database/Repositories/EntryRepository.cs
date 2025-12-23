@@ -79,12 +79,6 @@ public class EntryRepository(MyDbContext context, SessionContext session, Securi
             query = query.Where(e => e.CategoryId == filter.CategoryId.Value);
         }
         
-        if (filter.AddingDate.HasValue)
-        {
-            var date = filter.AddingDate.Value;
-            query = query.Where(e => e.AddingDate == date);
-        }
-        
         List<Entry> result = query.AsEnumerable()
             .Select(entry => TryDecryptEntry(entry, key))
             .Where(entry => entry != null)

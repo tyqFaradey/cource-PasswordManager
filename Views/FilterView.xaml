@@ -7,64 +7,66 @@
              d:DesignWidth="350" d:DesignHeight="100"
              
              xmlns:views="clr-namespace:Views"
+             xmlns:converters="clr-namespace:Views.Converters"
              xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
-             xmlns:converters="clr-namespace:Views.Converters">
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
 
-    <UserControl.Resources>
-        <converters:DateOnlyConverter x:Key="DateOnlyConverter" />
-    </UserControl.Resources>
+    
     <d:UserControl.DataContext>
         <viewModels:FilterViewModel/>
     </d:UserControl.DataContext>
     
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            
-            <Grid Grid.Column="0">
-                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+    <UserControl.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+    
+    <materialDesign:Card Padding="4" UniformCornerRadius="4"
+                         Background="{DynamicResource MaterialDesignPaper}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         Style="{StaticResource TextBox.Base}"
+                         materialDesign:HintAssist.Hint="Поиск">
+                </TextBox>
+                
+                <Button Grid.Column="1" Command="{Binding ShowHideFiltersCommand}"
+                        Style="{StaticResource Button.Base}" ToolTip="Фильтры">
+                    <materialDesign:PackIcon Kind="Filter" Style="{StaticResource Icon.Base}"/>
+                </Button>
             </Grid>
-        
-            <Grid Grid.Column="1">
-                <Button Command="{Binding SetFiltersCommand}"
-                        Content="Set"/>
-            </Grid>
-            
-        </Grid>
-        
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="3*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            
-            <Grid Grid.Column="0">
-                <ComboBox ItemsSource="{Binding Categories}"
-                          SelectedItem="{Binding SelectedCategory , UpdateSourceTrigger=PropertyChanged}"
+
+
+            <Grid Grid.Row="1" Visibility="{Binding IsFiltersVisible, Converter={StaticResource BoolToVis}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <ComboBox Grid.Column="0" SelectedItem="{Binding SelectedCategory, UpdateSourceTrigger=PropertyChanged}"
+                          ItemsSource="{Binding Categories}"
                           SelectedValuePath="Id"
-                          DisplayMemberPath="Name"/>
+                          DisplayMemberPath="Name"
+                          
+                          Style="{StaticResource ComboBox.Base}"
+                          materialDesign:HintAssist.Hint="Категория">
+                </ComboBox>
+                
+                <ComboBox Grid.Column="1" SelectedItem="{Binding SelectedEmail, UpdateSourceTrigger=PropertyChanged}"
+                          ItemsSource="{Binding Emails}"
+                          
+                          Style="{StaticResource ComboBox.Base}"
+                          materialDesign:HintAssist.Hint="Email">
+                </ComboBox>
             </Grid>
-            
-            <Grid Grid.Column="1">
-                <ComboBox ItemsSource="{Binding Emails}"
-                          SelectedItem="{Binding SelectedEmail , UpdateSourceTrigger=PropertyChanged}"/>
-            </Grid>
-            
-            <Grid Grid.Column="2">
-                <DatePicker SelectedDate="{Binding SelectedDate, Converter={StaticResource DateOnlyConverter}}">
-                    
-                </DatePicker>
-            </Grid>
-            
         </Grid>
-    </Grid>
+    </materialDesign:Card>
 </UserControl>

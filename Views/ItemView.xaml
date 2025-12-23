@@ -7,40 +7,64 @@
              d:DesignWidth="350" d:DesignHeight="80"
              
              xmlns:views="clr-namespace:Views"
-             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels">
+             xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
     
     <d:UserControl.DataContext>
         <viewModels:ItemViewModel/>
     </d:UserControl.DataContext>
     
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-            
-        <StackPanel Grid.Column="0">
-            <TextBlock Text="{Binding Name}"/>
-            
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{Binding Username}"/>
+    
+    <UserControl.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource Button.Base}">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+        </Style>
+    </UserControl.Resources>
+    
+    
+    <materialDesign:Card Padding="4" UniformCornerRadius="8"
+                         Background="{DynamicResource MaterialDesignPaper}">
+         <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>   
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+             
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           FontWeight="Bold"/>
+                
+                <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                    <Run Text="{Binding Username, Mode=OneWay}"
+                         FontSize="14"/>
                     
-                <TextBlock Text="{Binding Email}"/>
+                    <Run Text=" • " />
+
+                    <Run Text="{Binding Email, Mode=OneWay}"
+                         FontSize="12"/>
+                </TextBlock>
             </StackPanel>
+             
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
 
+                <Button Command="{Binding CopyPasswordCommand}"
+                        ToolTip="Копировать пароль"
+                        materialDesign:RippleAssist.ClipToBounds="True"
+                        Foreground="{DynamicResource PrimaryHueMidBrush}">
+                    
+                    <materialDesign:PackIcon Kind="ContentCopy" Width="16" Height="16"/>
+                </Button>
                 
-        </StackPanel>
-            
-            
-
-        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Command="{Binding ToSurveyCommand}"
+                        ToolTip="Подробнее">
+                    
+                    <materialDesign:PackIcon Kind="ChevronRight" Width="26" Height="26"/>
+                </Button>
                 
-            <Button Command="{Binding CopyPasswordCommand}"
-                    Content="copy"/>
-                
-            <Button Command="{Binding ToSurveyCommand}"
-                    Content="view"/>
-                
-        </StackPanel>
-    </Grid>
+            </StackPanel>
+        </Grid>
+    </materialDesign:Card>
 </UserControl>
