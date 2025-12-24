@@ -25,24 +25,32 @@ public partial class RegisterViewModel(
     [ObservableProperty] private bool _showErrorMessage = false;
     
     private PasswordCheckResult _validationPassword = new();
+
+
+    private void ShowError(PasswordCheckResult result)
+    {
+        ShowErrorMessage = true;
+        ErrorMessage = "Пароль должен содержать:\n";
+        if (!result.HasMinLength) ErrorMessage += "минимум 8 символов\n";
+        if (!result.HasLowerCase) ErrorMessage += "Латинские строчные буквы (a-z)\n";
+        if (!result.HasUpperCase) ErrorMessage += "Латинские заглавные буквы (A-Z)\n";
+        if (!result.HasDigit) ErrorMessage += "цифры (0-9)\n";
+        if (!result.HasSymbol) ErrorMessage += "символы (!$*&)";
+        
+    }
     
     
     [RelayCommand]
     private void Register()
     {
         _validationPassword = PasswordValidator.Validate(Password);
-        ErrorMessage = "Пароль должен содержать: \n";
-        
-        if (!_validationPassword.HasMinLength) ErrorMessage += "минимум 8 символов"+"\n";
-        if (!_validationPassword.HasLowerCase) ErrorMessage += "Латинские строчные буквы (a-z)"+"\n";
-        if (!_validationPassword.HasUpperCase) ErrorMessage += "Латинские заглавные буквы (A-Z)"+"\n";
-        if (!_validationPassword.HasDigit) ErrorMessage += "цифры (0-9)"+"\n";
-        if (!_validationPassword.HasSymbol) ErrorMessage += "символы (!$*&)";
-        Console.WriteLine(ErrorMessage);
-        ShowErrorMessage = !_validationPassword.IsValid;
-        Console.WriteLine(ShowErrorMessage);
-        if (!_validationPassword.IsValid) return;
 
+        if (!_validationPassword.IsValid)
+        {
+            ShowError(_validationPassword);
+            return;
+        }
+            
 
         if (Password != Confirmation)
         {

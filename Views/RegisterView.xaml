@@ -52,7 +52,7 @@
                 </PasswordBox>
                 
                 <PasswordBox Style="{StaticResource PasswordBox.Base}"
-                             materialDesign:HintAssist.Hint="Мастер-пароль"
+                             materialDesign:HintAssist.Hint="Подтверждение"
                              materialDesign:TextFieldAssist.LeadingIcon="KeyVariant"
                              materialDesign:PasswordBoxAssist.Password="{Binding Confirmation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                 </PasswordBox>
