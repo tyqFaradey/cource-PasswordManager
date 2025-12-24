@@ -15,7 +15,7 @@
         TextElement.Foreground="{DynamicResource MaterialDesignBody}"
         TextElement.FontWeight="Regular"
         
-        Height="600" Width="400" ResizeMode="NoResize"
+        Height="650" Width="400" ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
     
     <d:UserControl.DataContext>
