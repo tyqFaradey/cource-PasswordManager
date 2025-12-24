@@ -8,14 +8,12 @@
         xmlns:views="clr-namespace:Views"
         xmlns:viewModels="clr-namespace:ViewModels;assembly=ViewModels"
         
-        WindowStyle="None"
-        
         FontFamily="{DynamicResource MaterialDesignFont}"
         FontSize="14"
         TextElement.Foreground="{DynamicResource MaterialDesignBody}"
         TextElement.FontWeight="Regular"
         
-        Height="650" Width="400" ResizeMode="NoResize"
+        Height="650" Width="400" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen">
     
     <d:UserControl.DataContext>
