@@ -81,6 +81,23 @@
                                  Style="{StaticResource TextBox.Base}"
                                  materialDesign:HintAssist.Hint="URL">
                         </TextBox>
+                        
+                        <materialDesign:Card Padding="4" UniformCornerRadius="8"  Margin="4" HorizontalAlignment="Center"
+                                             Background="{DynamicResource MaterialDesignPaper}"
+                                             Visibility="{Binding ShowErrorMessage, Converter={StaticResource BoolToVis}}">
+    
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <materialDesign:PackIcon Kind="AlertCircleOutline" 
+                                                         Foreground="{DynamicResource MaterialDesignValidationErrorBrush}" 
+                                                         VerticalAlignment="Center" 
+                                                         Width="20" Height="20" Margin="0,0,10,0"/>
+                        
+                                <TextBlock Text="{Binding ErrorMessage}" 
+                                           Foreground="{DynamicResource MaterialDesignValidationErrorBrush}" 
+                                           VerticalAlignment="Center" 
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </materialDesign:Card>
                     </StackPanel>
                 </materialDesign:Card>
             </ScrollViewer>

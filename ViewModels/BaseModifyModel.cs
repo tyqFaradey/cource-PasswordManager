@@ -5,14 +5,14 @@ using CommunityToolkit.Mvvm.Messaging;
 using Interfaces;
 using MaterialDesignThemes.Wpf;
 using Models;
+using Services;
 using Services.Messages;
+using Utilities;
 
 namespace ViewModels;
 
-public partial class BaseModifyModel : ObservableObject, IPageViewModel, IRecipient<ApplyPasswordMessage>
+public partial class BaseModifyModel : ObservableObject, IRecipient<ApplyPasswordMessage>
 {
-    public string Title => "";
-    
     public GeneratorViewModel InnerGeneratorViewModel { get; }
     [ObservableProperty] private bool _isGeneratorVisible = false;
 
@@ -26,6 +26,12 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel, IRecipi
     public ObservableCollection<Category> Categories { get; } = [];
     
     [ObservableProperty] private string _password = string.Empty;
+    
+    
+    [ObservableProperty] private string _errorMessage = string.Empty;
+    [ObservableProperty] private bool _showErrorMessage = false;
+    
+    protected EntryCheckResult _validation = new();
 
     protected BaseModifyModel(IEntryRepository entryRepository, ICategoryRepository categoryRepository,
         INavigationService navigation, GeneratorViewModel generatorViewModel)
@@ -36,7 +42,16 @@ public partial class BaseModifyModel : ObservableObject, IPageViewModel, IRecipi
         InnerGeneratorViewModel = generatorViewModel;
         WeakReferenceMessenger.Default.Register(this);
     }
-
+    
+    protected void ShowError(EntryCheckResult result)
+    {
+        ShowErrorMessage = true;
+        ErrorMessage = "Запись обязательно должна содержать:\n";
+        if (!result.IsNameValid) ErrorMessage += "Название\n";
+        if (!result.IsUsernameValid) ErrorMessage += "Логин\n";
+        if (!result.IsPasswordValid) ErrorMessage += "Пароль";
+    }
+    
     protected void LoadCategories()
     {
         var data = _categoryRepository.GetAll();

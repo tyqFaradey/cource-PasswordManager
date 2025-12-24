@@ -4,6 +4,8 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Interfaces;
 using Models;
+using Services;
+using Utilities;
 
 namespace ViewModels;
 
@@ -25,6 +27,14 @@ public partial class AddViewModel : BaseModifyModel
     {
         NewEntry.CategoryId = CheckCategory(CategoryText);
         NewEntry.Password = Password;
+        
+        _validation = EntryValidator.Validate(NewEntry.Name, NewEntry.Username, NewEntry.Password);
+        if (!_validation.IsValid)
+        {
+            ShowError(_validation);
+            return;
+        }
+        
         _entryRepository.Add(NewEntry);
         Back();
     }
