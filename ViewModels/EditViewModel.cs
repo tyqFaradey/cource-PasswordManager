@@ -22,6 +22,7 @@ public partial class EditViewModel(
         {
             Name = entry.Name,
             CategoryId = entry.CategoryId,
+            Category = entry.Category,
             Username =  entry.Username,
             Password = entry.Password,
             Email = entry.Email,    
