@@ -9,10 +9,8 @@ using Services;
 
 namespace ViewModels;
 
-public partial class LoginViewModel : ObservableObject, IPageViewModel
+public partial class LoginViewModel : ObservableObject
 {
-    public string Title => "Вход";
-    
     private readonly MyDbContext _dbContext;
     private readonly SecurityService _securityService;
     private readonly SessionContext _session;

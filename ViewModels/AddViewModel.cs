@@ -11,7 +11,6 @@ namespace ViewModels;
 
 public partial class AddViewModel : BaseModifyModel
 {
-    public string Title => "Новая запись";
     public AddViewModel(
         IEntryRepository entryRepository,
         ICategoryRepository categoryRepository,
