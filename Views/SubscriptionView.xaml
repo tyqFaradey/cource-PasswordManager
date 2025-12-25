@@ -67,7 +67,7 @@
                     </StackPanel>
                 </materialDesign:Card>
                 
-                <TextBlock Text="Банковская карта:" Margin="0,0,0,0" Opacity="0.6"/>
+                <TextBlock Text="Банковская карта:" Margin="0,0,0,12" Opacity="0.6"/>
                 
                 <TextBox Text="{Binding CardNumber}"
                          Style="{StaticResource MaterialDesignOutlinedTextBox}"
@@ -80,12 +80,11 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <!-- Срок -->
+                    
                     <TextBox Grid.Column="0" Text="{Binding ExpiryDate}"
                              Style="{StaticResource MaterialDesignOutlinedTextBox}"
                              materialDesign:HintAssist.Hint="MM / YY"
                              Margin="0,0,5,0"/>
-                    <!-- CVC -->
                     <TextBox Grid.Column="1" Text="{Binding Cvc}"
                              Style="{StaticResource MaterialDesignOutlinedTextBox}"
                              materialDesign:HintAssist.Hint="CVC"
@@ -97,13 +96,11 @@
                          Style="{StaticResource MaterialDesignOutlinedTextBox}"
                          materialDesign:HintAssist.Hint="Имя владельца (CARD HOLDER)"
                          Margin="0,0,0,25"/>
-
-                <!-- Кнопка Оплаты -->
+                
                 <Button Command="{Binding PayCommand}"
                         Content="Оплатить и войти"
                         Style="{StaticResource Button.Outlined}" FontSize="16"/>
                 
-                <!-- Кнопка Выход -->
                 <Button Command="{Binding LogoutCommand}"
                         Content="Выйти"
                         Style="{StaticResource Button.Outlined}"/>
